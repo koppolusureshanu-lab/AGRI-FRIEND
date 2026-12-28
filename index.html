@@ -14,8 +14,10 @@ header{background:linear-gradient(135deg,#14532d,#23834b);color:white;padding:22
 .brand{display:flex;align-items:center;gap:12px}
 .logo{background:white;color:#14532d;border-radius:14px;padding:10px;font-size:28px}
 h1{font-size:23px;margin:0} header p{margin:4px 0}
-main{max-width:720px;margin:auto;padding:14px}
-.card{background:white;border:1px solid #e2ebdf;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #173d1810}
+main{max-width:900px;margin:auto;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.card{background:white;border:1px solid #e2ebdf;border-radius:16px;padding:16px;margin:0;box-shadow:0 3px 12px #173d1810;min-width:0}
+/* Full-width sections; remaining features appear as grid tiles */
+main>.card:nth-child(1),main>.card:nth-child(2),main>.card:nth-child(3),main>.card:nth-child(4),main>.card:nth-child(5),main>.card:nth-child(10),main>.card:nth-child(13){grid-column:1/-1}
 h2{font-size:18px;margin:0 0 12px}
 label{display:block;font-weight:650;font-size:13px;margin:10px 0 5px}
 input,select{width:100%;padding:12px;border:1px solid #cbd9c9;border-radius:10px;font:inherit;background:white;color:#183323}
@@ -33,7 +35,8 @@ button{border:0;border-radius:11px;padding:12px;background:#14532d;color:white;f
 footer{text-align:center;padding:25px 10px;color:#647568;line-height:1.8}
 .creator{font-weight:800;color:#14532d}
 button:active{transform:scale(.98)}
-@media(max-width:400px){.grid,.weather-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:400px){main{padding:10px;gap:9px}.card{padding:12px}.grid,.weather-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:700px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
