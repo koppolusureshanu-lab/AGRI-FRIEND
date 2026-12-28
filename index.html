@@ -37,6 +37,16 @@ footer{text-align:center;padding:25px 10px;color:#647568;line-height:1.8}
 button:active{transform:scale(.98)}
 @media(max-width:400px){main{padding:10px;gap:9px}.card{padding:12px}.grid,.weather-grid{grid-template-columns:1fr 1fr}}
 @media(min-width:700px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Health & smartwatch panel */
+#af-health{grid-column:1/-1;background:#f0faf2;border:2px solid #b7dfc2;border-radius:16px;padding:16px;color:#183323}
+#af-health .af-actions,#af-health .af-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#af-health .af-stat{background:#fff;border-radius:12px;padding:12px;text-align:center}
+#af-health .af-stat strong{display:block;font-size:22px;color:#14532d;margin-top:5px}
+#af-health button{border:0;border-radius:10px;padding:12px;background:#14532d;color:white;font-weight:700;width:100%;margin:5px 0}
+#af-health button.af-secondary{background:#e8f2e7;color:#14532d}
+#af-health button.af-danger{background:#b91c1c}
+#af-health .af-status{padding:11px;background:#fff;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
+#af-health .af-note{font-size:12px;line-height:1.5;color:#5b6b60}
 </style>
 </head>
 <body>
@@ -118,6 +128,33 @@ button:active{transform:scale(.98)}
 <button class="wide" id="shareAppBtn">📲 యాప్ షేర్ చేయండి</button>
 <button class="wide secondary" id="copyAppBtn">యాప్ లింక్ కాపీ చేయండి</button>
 </div>
+
+<section id="af-health">
+  <h2>❤️ HEALTH & UNIVERSAL SMARTWATCH</h2>
+  <p class="af-note">Bluetooth LE ద్వారా మద్దతున్న Smartwatchలను వెతుకుతుంది. ప్రతి వాచ్ అన్ని వివరాలను పంచుకోదు.</p>
+  <div class="af-actions">
+    <button id="af-watch-connect">⌚ Find / Connect Watch</button>
+    <button class="af-secondary" id="af-watch-disconnect">Disconnect</button>
+  </div>
+  <div class="af-status" id="af-watch-status">Watch not connected</div>
+  <div class="af-stats">
+    <div class="af-stat">Heart Rate<strong id="af-hr">--</strong><small>BPM</small></div>
+    <div class="af-stat">SpO₂<strong id="af-o2">--</strong><small>%</small></div>
+    <div class="af-stat">Blood Pressure<strong id="af-bp">--</strong><small>mmHg</small></div>
+    <div class="af-stat">Battery<strong id="af-battery">--</strong><small>%</small></div>
+  </div>
+  <p class="af-note">ECG ఈ సాధారణ Bluetooth కోడ్ ద్వారా చదవబడదు. BP/SpO₂ కూడా వాచ్ ప్రామాణిక Bluetooth సేవలను అందిస్తేనే వస్తాయి. “Not shared” అంటే వాచ్ ఆ డేటాను ఈ యాప్‌కు ఇవ్వడం లేదు.</p>
+  <hr>
+  <h3>📱 Phone Fall Alert</h3>
+  <p class="af-note">ఫోన్ మీ దగ్గర ఉన్నప్పుడు, యాప్ తెరిచి ఉన్నప్పుడు మాత్రమే కదలికలను గమనిస్తుంది. అనుమానాస్పద కదలిక వచ్చినప్పుడు SOSకి ముందు నిర్ధారణ అడుగుతుంది.</p>
+  <div class="af-actions">
+    <button id="af-fall-on">Enable Fall Detection</button>
+    <button class="af-secondary" id="af-fall-off">Stop Monitoring</button>
+  </div>
+  <div class="af-status" id="af-fall-status">Fall detection is off</div>
+  <button class="af-danger" id="af-health-sos">🆘 HEALTH SOS SMS</button>
+  <p class="af-note">ఇది వైద్య పరికరం కాదు. పడిపోవడాన్ని తప్పుగా గుర్తించవచ్చు లేదా గుర్తించకపోవచ్చు. BP తగ్గడం లేదా గుండెపోటును ఫోన్/వాచ్ ఖచ్చితంగా ముందుగా గుర్తించలేవు.</p>
+</section>
 
 <div class="card">
 <h2 id="toolsTitle">భద్రతా సాధనాలు</h2>
@@ -373,6 +410,99 @@ return "<p><b>Magnitude "+mag+"</b><br>"+place+"<br>"+new Date(p.time).toLocaleS
 }catch(e){$("earthquakeStatus").textContent=tr().earthquakeError;}
 }
 $("refreshEarthquake").onclick=getEarthquakes;
+
+/* Universal Bluetooth LE watch connection: only standard services are supported. */
+let healthWatch=null,healthGatt=null,fallActive=false,fallLast=0,fallTimer=null;
+const healthSet=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+async function connectHealthWatch(){
+ if(!navigator.bluetooth){healthSet("af-watch-status","Bluetooth LE scanning is not supported in this browser. Try Chrome on Android.");return;}
+ try{
+  healthSet("af-watch-status","Searching for Bluetooth devices...");
+  healthWatch=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:["heart_rate","blood_pressure","pulse_oximeter","battery_service"]});
+  healthWatch.addEventListener("gattserverdisconnected",()=>{healthGatt=null;healthSet("af-watch-status","Watch disconnected");});
+  healthGatt=await healthWatch.gatt.connect();
+  healthSet("af-watch-status","Connected: "+(healthWatch.name||"Bluetooth device"));
+  await readHealthHeartRate();await readHealthBP();await readHealthO2();await readHealthBattery();
+ }catch(e){healthSet("af-watch-status","Connection failed: "+(e.message||e));}
+}
+async function readHealthHeartRate(){
+ try{
+  const s=await healthGatt.getPrimaryService("heart_rate"),c=await s.getCharacteristic("heart_rate_measurement");
+  await c.startNotifications();
+  c.addEventListener("characteristicvaluechanged",e=>{const d=e.target.value,f=d.getUint8(0);healthSet("af-hr",String((f&1)?d.getUint16(1,true):d.getUint8(1)));});
+ }catch(e){healthSet("af-hr","Not shared");}
+}
+async function readHealthBP(){
+ try{
+  const s=await healthGatt.getPrimaryService("blood_pressure"),c=await s.getCharacteristic("blood_pressure_measurement");
+  await c.startNotifications();
+  c.addEventListener("characteristicvaluechanged",e=>{const d=e.target.value;if(d.byteLength>=7)healthSet("af-bp",Math.round(d.getFloat32(1,true))+"/"+Math.round(d.getFloat32(5,true)));});
+ }catch(e){healthSet("af-bp","Not shared");}
+}
+async function readHealthO2(){
+ try{
+  const s=await healthGatt.getPrimaryService("pulse_oximeter"),c=await s.getCharacteristic("plx_continuous_measurement");
+  await c.startNotifications();
+  c.addEventListener("characteristicvaluechanged",e=>{const d=e.target.value;if(d.byteLength>=3)healthSet("af-o2",(d.getUint16(1,true)/100).toFixed(1));});
+ }catch(e){healthSet("af-o2","Not shared");}
+}
+async function readHealthBattery(){
+ try{const s=await healthGatt.getPrimaryService("battery_service"),c=await s.getCharacteristic("battery_level"),v=await c.readValue();healthSet("af-battery",String(v.getUint8(0)));}
+ catch(e){healthSet("af-battery","--");}
+}
+function disconnectHealthWatch(){
+ try{if(healthWatch&&healthWatch.gatt.connected)healthWatch.gatt.disconnect();}catch(e){}
+ healthWatch=null;healthGatt=null;healthSet("af-watch-status","Watch disconnected");
+}
+function prepareHealthSOS(){
+ const phone=$("emergencyPhone").value.trim();
+ if(!phone){alert(tr().enterPhone);return;}
+ const name=$("personName").value.trim()||"AGRI FRIEND user";
+ const place=position?" Location: "+mapLink():" Location unavailable; please call me.";
+ const message="HEALTH SOS! "+name+" may need immediate assistance."+place;
+ location.href="sms:"+encodeURIComponent(phone)+"?body="+encodeURIComponent(message);
+}
+function stopHealthFall(){
+ fallActive=false;window.removeEventListener("devicemotion",healthMotionHandler);
+ if(fallTimer){clearInterval(fallTimer);fallTimer=null;}
+ healthSet("af-fall-status","Fall detection is off");
+}
+function healthMotionHandler(event){
+ if(!fallActive)return;
+ const a=event.accelerationIncludingGravity||event.acceleration;
+ if(!a||a.x==null||a.y==null||a.z==null)return;
+ const magnitude=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z),now=Date.now();
+ if(magnitude>25&&now-fallLast>15000){
+  fallLast=now;let seconds=15;
+  healthSet("af-fall-status","Possible sudden movement. SOS prompt in 15 seconds. Stop monitoring to cancel.");
+  if(fallTimer)clearInterval(fallTimer);
+  fallTimer=setInterval(()=>{
+   seconds--;
+   if(seconds<=0){
+    clearInterval(fallTimer);fallTimer=null;
+    healthSet("af-fall-status","Possible fall event. Please check the person.");
+    if(navigator.vibrate)navigator.vibrate([500,200,500]);
+    if(confirm("Possible fall detected. Prepare an SOS SMS now?"))prepareHealthSOS();
+   }else healthSet("af-fall-status","Possible fall. SOS prompt in "+seconds+" seconds. Stop monitoring to cancel.");
+  },1000);
+ }
+}
+async function startHealthFall(){
+ if(!("DeviceMotionEvent" in window)){healthSet("af-fall-status","Motion sensor is not available.");return;}
+ try{
+  if(typeof DeviceMotionEvent.requestPermission==="function"){
+   const permission=await DeviceMotionEvent.requestPermission();
+   if(permission!=="granted"){healthSet("af-fall-status","Motion permission denied.");return;}
+  }
+  fallActive=true;window.addEventListener("devicemotion",healthMotionHandler);
+  healthSet("af-fall-status","Monitoring while this app remains open.");
+ }catch(e){healthSet("af-fall-status","Could not start monitoring: "+e.message);}
+}
+$("af-watch-connect").onclick=connectHealthWatch;
+$("af-watch-disconnect").onclick=disconnectHealthWatch;
+$("af-fall-on").onclick=startHealthFall;
+$("af-fall-off").onclick=stopHealthFall;
+$("af-health-sos").onclick=prepareHealthSOS;
 
 applyLanguage();
 getEarthquakes();
