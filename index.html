@@ -9,52 +9,39 @@
 <title>AGRI FRIEND</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f8f1;color:#183323;font:15px system-ui}
-header{background:linear-gradient(135deg,#14532d,#23834b);color:white;padding:22px 18px;border-radius:0 0 22px 22px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{background:white;color:#14532d;border-radius:14px;padding:10px;font-size:28px}
-h1{font-size:23px;margin:0} header p{margin:4px 0}
-main{max-width:900px;margin:auto;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
-.card{background:white;border:1px solid #e2ebdf;border-radius:16px;padding:16px;margin:0;box-shadow:0 3px 12px #173d1810;min-width:0}
-/* Full-width sections; remaining features appear as grid tiles */
-main>.card:nth-child(1),main>.card:nth-child(2),main>.card:nth-child(3),main>.card:nth-child(4),main>.card:nth-child(5),main>.card:nth-child(10),main>.card:nth-child(13){grid-column:1/-1}
-h2{font-size:18px;margin:0 0 12px}
-label{display:block;font-weight:650;font-size:13px;margin:10px 0 5px}
-input,select{width:100%;padding:12px;border:1px solid #cbd9c9;border-radius:10px;font:inherit;background:white;color:#183323}
-button{border:0;border-radius:11px;padding:12px;background:#14532d;color:white;font-weight:700;font-size:14px;cursor:pointer}
-.secondary{background:#e8f2e7;color:#14532d}.danger{background:#b91c1c}.gold{background:#eab308;color:#392d00}
-.wide{width:100%;margin-top:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.status{padding:11px;border-radius:10px;background:#edf7eb;color:#245a2c;margin:10px 0;font-weight:600;overflow-wrap:anywhere}
-.muted,.hint{font-size:13px;color:#647568}
-.weather-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.weather-box{background:#edf7eb;padding:13px;border-radius:12px}
-.weather-box strong{display:block;font-size:19px;margin-top:5px}
-.big-temp{font-size:34px;font-weight:800;color:#14532d}
-.alert{background:#fff1f0;color:#a11b16}
-.warning-card{border-left:5px solid #d97706}
-footer{text-align:center;padding:25px 10px;color:#647568;line-height:1.8}
-.creator{font-weight:800;color:#14532d}
-button:active{transform:scale(.98)}
-@media(max-width:400px){main{padding:10px;gap:9px}.card{padding:12px}.grid,.weather-grid{grid-template-columns:1fr 1fr}}
+:root{--ink:#172554;--shadow:0 12px 24px rgba(15,23,42,.18),inset 0 1px 0 rgba(255,255,255,.45)}
+body{margin:0;background:radial-gradient(circle at 10% 5%,#fff2b8 0,#fce7f3 30%,#dbeafe 65%,#dcfce7 100%);color:var(--ink);font:15px system-ui,sans-serif}
+header{background:linear-gradient(125deg,#6d28d9 0%,#2563eb 42%,#06b6d4 75%,#10b981 100%);color:#fff;padding:22px 18px 25px;border-radius:0 0 30px 30px;box-shadow:0 10px 25px #312e8160}
+.brand{display:flex;align-items:center;gap:12px}.logo{background:linear-gradient(145deg,#fff,#fde68a);color:#7c2d12;border-radius:18px;padding:11px;font-size:30px;box-shadow:0 7px 0 #b45309,0 12px 18px #11182740}h1{font-size:25px;margin:0;letter-spacing:.5px}header p{margin:4px 0;color:#eff6ff}
+.quickbar{max-width:960px;margin:14px auto 0;padding:0 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.quick{min-width:0;padding:11px 8px;border-radius:18px;color:#fff;box-shadow:0 7px 0 rgba(30,41,59,.22),0 12px 18px rgba(30,41,59,.15),inset 0 2px 3px #ffffff70;text-align:center;border:1px solid #ffffff70}
+.quick h2{font-size:12px;line-height:1.25;margin:0 0 7px}.quick select{padding:7px 3px;font-size:12px;border:0;border-radius:9px;width:100%;background:#ffffffed;color:#172554}.quick-value{font-weight:800;font-size:12px;line-height:1.35;overflow-wrap:anywhere}.q-language{background:linear-gradient(145deg,#0ea5e9,#2563eb)}.q-clock{background:linear-gradient(145deg,#f59e0b,#ea580c)}.q-name{background:linear-gradient(145deg,#a855f7,#7c3aed)}.q-quake{background:linear-gradient(145deg,#f43f5e,#be123c)}
+main{max-width:960px;margin:auto;padding:14px 12px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.card{position:relative;overflow:hidden;background:linear-gradient(145deg,#fff,#f1f5ff);border:1px solid #ffffffd9;border-radius:22px;padding:16px;margin:0;box-shadow:0 8px 0 rgba(30,41,59,.13),0 14px 22px rgba(30,41,59,.12),inset 0 2px 4px #fff;min-width:0}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,#f472b6,#8b5cf6,#38bdf8,#34d399)}
+.card:nth-child(odd){background:linear-gradient(145deg,#fff7ed,#ffedd5)}.card:nth-child(even){background:linear-gradient(145deg,#eff6ff,#dbeafe)}
+.card h2{font-size:17px;margin:0 0 12px;color:#312e81}label{display:block;font-weight:750;font-size:13px;margin:10px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #c4b5fd;border-radius:12px;font:inherit;background:#ffffffeb;color:#172554;box-shadow:inset 0 2px 4px #1e1b4b12}
+button{border:0;border-radius:14px;padding:12px;background:linear-gradient(145deg,#6366f1,#4338ca);color:white;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 5px 0 #312e81,0 8px 12px #1e1b4b30,inset 0 1px 0 #ffffff80;transition:transform .12s,filter .12s}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #312e81}button:hover{filter:brightness(1.08)}.secondary{background:linear-gradient(145deg,#22d3ee,#0284c7);box-shadow:0 5px 0 #075985,0 8px 12px #0c4a6e30}.danger{background:linear-gradient(145deg,#fb7185,#dc2626);box-shadow:0 5px 0 #991b1b,0 8px 12px #7f1d1d30}.gold{background:linear-gradient(145deg,#facc15,#f97316);color:#431407;box-shadow:0 5px 0 #c2410c,0 8px 12px #7c2d1230}
+.wide{width:100%;margin-top:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.status{padding:11px;border-radius:13px;background:linear-gradient(145deg,#dbeafe,#ede9fe);color:#312e81;margin:10px 0;font-weight:700;overflow-wrap:anywhere;box-shadow:inset 0 2px 4px #312e8115}.muted,.hint{font-size:13px;color:#475569}.weather-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.weather-box{background:linear-gradient(145deg,#a7f3d0,#67e8f9);padding:13px;border-radius:15px;color:#164e63;box-shadow:0 4px 0 #0e7490,0 7px 12px #164e6320}.weather-box strong{display:block;font-size:19px;margin-top:5px}.big-temp{font-size:36px;font-weight:900;color:#7c3aed}.alert{background:linear-gradient(145deg,#fecaca,#fda4af);color:#9f1239}.warning-card{border-left:6px solid #f97316}footer{text-align:center;padding:25px 10px;color:#475569;line-height:1.8}.creator{font-weight:900;color:#6d28d9}
+@media(max-width:420px){.quickbar{gap:6px;padding:0 8px}.quick{padding:9px 5px;border-radius:14px}.quick h2{font-size:10px}.quick-value{font-size:10px}.quick select{font-size:10px;padding:6px 1px}main{padding:12px 9px;gap:10px}.card{padding:13px;border-radius:18px}.card h2{font-size:15px}.grid,.weather-grid{grid-template-columns:1fr 1fr}}
 @media(min-width:700px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* Health & smartwatch panel */
-#af-health{grid-column:1/-1;background:#f0faf2;border:2px solid #b7dfc2;border-radius:16px;padding:16px;color:#183323}
-#af-health .af-actions,#af-health .af-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-#af-health .af-stat{background:#fff;border-radius:12px;padding:12px;text-align:center}
-#af-health .af-stat strong{display:block;font-size:22px;color:#14532d;margin-top:5px}
-#af-health button{border:0;border-radius:10px;padding:12px;background:#14532d;color:white;font-weight:700;width:100%;margin:5px 0}
-#af-health button.af-secondary{background:#e8f2e7;color:#14532d}
-#af-health button.af-danger{background:#b91c1c}
-#af-health .af-status{padding:11px;background:#fff;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
-#af-health .af-note{font-size:12px;line-height:1.5;color:#5b6b60}
+#af-health{grid-column:1/-1;background:linear-gradient(145deg,#fce7f3,#ede9fe,#dbeafe);border:2px solid #c4b5fd;border-radius:22px;padding:16px;color:#312e81;box-shadow:0 8px 0 #a78bfa,0 14px 22px #312e8130,inset 0 2px 4px #fff}
+#af-health .af-actions,#af-health .af-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#af-health .af-stat{background:linear-gradient(145deg,#fff,#dbeafe);border-radius:15px;padding:12px;text-align:center;box-shadow:0 4px 0 #93c5fd,0 7px 10px #1e3a8a20}#af-health .af-stat strong{display:block;font-size:22px;color:#7c3aed;margin-top:5px}
+#af-health button{border:0;border-radius:13px;padding:12px;background:linear-gradient(145deg,#8b5cf6,#4f46e5);color:white;font-weight:800;width:100%;margin:5px 0;box-shadow:0 4px 0 #3730a3}#af-health button.af-secondary{background:linear-gradient(145deg,#22d3ee,#0284c7);box-shadow:0 4px 0 #075985}#af-health button.af-danger{background:linear-gradient(145deg,#fb7185,#dc2626);box-shadow:0 4px 0 #991b1b}#af-health .af-status{padding:11px;background:#fff;border-radius:12px;margin:10px 0;overflow-wrap:anywhere;box-shadow:inset 0 2px 5px #312e8115}#af-health .af-note{font-size:12px;line-height:1.5;color:#475569}
 </style>
 </head>
 <body>
 <header><div class="brand"><div class="logo">🌾</div><div><h1>AGRI FRIEND</h1><p id="tagline">రైతుకు తోడు… రైతు ప్రాణానికి రక్షణ</p></div></div></header>
 
+<section class="quickbar" aria-label="ముఖ్య సమాచారం">
+<div class="quick q-language"><h2 id="languageTitle">🌐 భాష ఎంచుకోండి</h2><select id="language"><option value="te">తెలుగు</option><option value="en">English</option></select></div>
+<div class="quick q-clock"><h2 id="clockTitle">📅 తేదీ & సమయం</h2><div class="quick-value" id="clock">--</div></div>
+<div class="quick q-name"><h2>👤 పేరు</h2><div class="quick-value" id="quickName">మీ పేరు</div></div>
+<div class="quick q-quake"><h2>🌍 భూకంపం</h2><div class="quick-value" id="quickQuake">సమాచారం లోడ్ అవుతోంది</div></div>
+</section>
 <main>
-<div class="card"><h2 id="languageTitle">భాష ఎంచుకోండి</h2><select id="language"><option value="te">తెలుగు</option><option value="en">English</option></select></div>
-<div class="card"><h2 id="clockTitle">📅 తేదీ & సమయం</h2><div class="status" id="clock">--</div></div>
 
 <div class="card">
 <h2 id="welcome">రైతుకు స్వాగతం</h2>
@@ -264,15 +251,17 @@ $("farmerOption").textContent=x.farmer;$("familyOption").textContent=x.family;
 $("personName").placeholder=x.namePlaceholder;$("emergencyPhone").placeholder=x.phonePlaceholder;
 $("guidance").innerHTML=x.guidance.map(s=>"<li>"+s+"</li>").join("");
 }
-$("language").onchange=e=>{lang=e.target.value;localStorage.setItem("agriLanguage",lang);applyLanguage();};
+$("language").onchange=e=>{lang=e.target.value;localStorage.setItem("agriLanguage",lang);applyLanguage();updateQuickName();};
 
 try{
 const p=JSON.parse(localStorage.getItem("agriProfile")||"{}");
 $("account").value=p.account||"Farmer";$("personName").value=p.name||"";$("emergencyPhone").value=p.phone||"";
 }catch(e){}
+function updateQuickName(){const n=$("personName").value.trim();$("quickName").textContent=n|| (lang==="te"?"మీ పేరు":"Your name");}
+$("personName").addEventListener("input",updateQuickName);updateQuickName();
 $("saveProfile").onclick=()=>{
 localStorage.setItem("agriProfile",JSON.stringify({account:$("account").value,name:$("personName").value,phone:$("emergencyPhone").value}));
-alert(tr().saved);
+alert(tr().saved);updateQuickName();
 };
 
 function updateClock(){
@@ -400,14 +389,15 @@ try{
 const r=await fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson");
 if(!r.ok)throw new Error("USGS unavailable");
 const d=await r.json(),items=(d.features||[]).slice(0,5);
-if(!items.length){$("earthquakeStatus").textContent=tr().earthquakeNone;return;}
+if(!items.length){$("earthquakeStatus").textContent=tr().earthquakeNone;$("quickQuake").textContent=lang==="te"?"కొత్త సమాచారం లేదు":"No new reports";return;}
 $("earthquakeStatus").textContent=lang==="te"?"ఇటీవలి భూకంప వివరాలు":"Recent earthquake details";
+$("quickQuake").textContent=lang==="te"?items.length+" తాజా వివరాలు":""+items.length+" recent reports";
 $("earthquakeList").innerHTML=items.map(item=>{
 const p=item.properties||{},mag=p.mag==null?"?":p.mag;
 const place=String(p.place||"Unknown location").replace(/[&<>"']/g,"");
 return "<p><b>Magnitude "+mag+"</b><br>"+place+"<br>"+new Date(p.time).toLocaleString()+"</p>";
 }).join("");
-}catch(e){$("earthquakeStatus").textContent=tr().earthquakeError;}
+}catch(e){$("earthquakeStatus").textContent=tr().earthquakeError;$("quickQuake").textContent=lang==="te"?"సమాచారం లేదు":"Unavailable";}
 }
 $("refreshEarthquake").onclick=getEarthquakes;
 
