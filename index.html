@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="te">
 <head>
@@ -16,8 +17,8 @@ header p{margin:5px;color:#d4ffe5}
 .contacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:650px;margin:10px auto;padding:0 10px}
 .panel{background:#ffffff18;border:1px solid #ffffff45;border-radius:13px;padding:10px;min-width:0}
 .panel h3{font-size:13px;margin:0 0 7px}
-input,select{width:100%;padding:9px;margin:4px 0;border:1px solid #b7d9c6;border-radius:8px;font-size:12px}
-button{border:0;border-radius:9px;padding:10px;background:#20a65c;color:white;font-weight:bold;cursor:pointer}
+input,select{width:100%;padding:10px;margin:5px 0;border:1px solid #b7d9c6;border-radius:8px;font-size:13px}
+button{border:0;border-radius:9px;padding:11px;background:#20a65c;color:white;font-weight:bold;cursor:pointer}
 .smallbtn{font-size:11px;padding:8px;width:100%;margin-top:5px}
 #familyList{font-size:11px;line-height:1.8;margin-top:5px}
 #dashboard{max-width:760px;margin:auto;padding:10px}
@@ -32,11 +33,14 @@ button{border:0;border-radius:9px;padding:10px;background:#20a65c;color:white;fo
 .page p,.page li{font-size:13px;line-height:1.6}
 .back{width:100%;margin-bottom:10px;background:#e4f7e9;color:#064e36}
 .action{width:100%;margin:7px 0}
-.info{padding:10px;background:#ffffff18;border-radius:10px;font-size:12px;line-height:1.6}
+.info{padding:10px;background:#ffffff18;border-radius:10px;font-size:12px;line-height:1.7;margin:8px 0}
 footer{text-align:center;background:#002c25;padding:20px 8px;margin-top:20px;font-size:12px;line-height:1.8}
 footer strong{font-size:13px}
 footer small{display:block;font-size:10px;letter-spacing:1.5px;color:#bce8c8}
-#camera{width:100%;border-radius:12px;margin-top:10px;background:#111}
+video,img{width:100%;border-radius:12px;margin-top:10px;background:#111}
+#medicinePreview{max-height:320px;object-fit:contain;background:#102b24}
+.cameraBox{background:#102b24;padding:8px;border-radius:12px;margin:8px 0}
+.hidden{display:none}
 @media(max-width:370px){.tile{min-height:92px}.tile .emoji{font-size:23px}.tile b{font-size:10px}.contacts{gap:6px}.panel{padding:7px}}
 </style>
 </head>
@@ -81,7 +85,7 @@ footer small{display:block;font-size:10px;letter-spacing:1.5px;color:#bce8c8}
 <div class="tile" onclick="openPage('sos')"><span class="emoji">🆘</span><b>అత్యవసర సహాయం<br>SOS</b></div>
 <div class="tile" onclick="openPage('location')"><span class="emoji">📍</span><b>లైవ్ లొకేషన్<br>Live Location</b></div>
 <div class="tile" onclick="openPage('family')"><span class="emoji">👨‍👩‍👧</span><b>కుటుంబం & రైతులు<br>Contacts</b></div>
-<div class="tile" onclick="openPage('medicine')"><span class="emoji">💊</span><b>మందు స్కానర్<br>Medicine</b></div>
+<div class="tile" onclick="openPage('medicine')"><span class="emoji">💊</span><b>మందు స్కానర్<br>Medicine Scanner</b></div>
 <div class="tile" onclick="openPage('land')"><span class="emoji">📐</span><b>పొలం కొలతలు<br>Land Measure</b></div>
 <div class="tile" onclick="openPage('health')"><span class="emoji">❤️</span><b>రైతు ఆరోగ్యం<br>Health</b></div>
 <div class="tile" onclick="openPage('cameraPage')"><span class="emoji">📷</span><b>కెమెరా<br>Camera</b></div>
@@ -111,13 +115,14 @@ footer small{display:block;font-size:10px;letter-spacing:1.5px;color:#bce8c8}
 
 <section class="page" id="snake"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
 <h2>🐍 పాము హెచ్చరిక</h2><p>పామును తాకవద్దు. దగ్గరకు వెళ్లవద్దు. సురక్షిత దూరంలో ఉండండి.</p>
-<button class="action" onclick="startCamera()">📷 కెమెరా తెరవండి</button>
+<button class="action" onclick="startGeneralCamera()">📷 కెమెరా తెరవండి</button>
 <div class="info">కెమెరా పామును స్వయంగా గుర్తించదు. ఇది మీ పరిశీలన కోసం మాత్రమే.</div>
+<video id="camera" autoplay playsinline></video>
 </div></section>
 
 <section class="page" id="electric"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
 <h2>⚡ విద్యుత్ ప్రమాదం</h2><p>తెగిన తీగలు, పడిపోయిన విద్యుత్ వైర్లను తాకవద్దు. దూరంగా ఉండండి.</p>
-<button class="action" onclick="startCamera()">📷 కెమెరా తెరవండి</button>
+<button class="action" onclick="startGeneralCamera()">📷 కెమెరా తెరవండి</button>
 </div></section>
 
 <section class="page" id="pesticide"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
@@ -146,14 +151,48 @@ footer small{display:block;font-size:10px;letter-spacing:1.5px;color:#bce8c8}
 <button class="action" onclick="sendAlert('FAMILY EMERGENCY')">కుటుంబానికి SMS సిద్ధం చేయండి</button>
 </div></section>
 
-<section class="page" id="medicine"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
-<h2>💊 మందు వివరాలు</h2>
-<p>మందు ఫోటో ఎంచుకోండి. ఫోటో మాత్రమే చూసి మందును ఖచ్చితంగా గుర్తించలేము.</p>
-<input type="file" accept="image/*" capture="environment" id="medicinePhoto">
-<label>మందు పేరు / Active Ingredient</label><input id="medicineName" placeholder="మందు పేరు నమోదు చేయండి">
-<label>దేనికి సంబంధించినది?</label><select id="medicineType"><option>పంట / Crop</option><option>గేదె / Buffalo</option><option>తెలియదు / Not sure</option></select>
-<div class="info">మందు లేబుల్ చదివి, వ్యవసాయ అధికారి లేదా పశువైద్యుడి సలహా తీసుకోండి. మోతాదు ఊహించి వాడవద్దు.</div>
-</div></section>
+<!-- MEDICINE SCANNER -->
+<section class="page" id="medicine">
+<button class="back" onclick="stopMedicineCamera();goHome()">← Dashboard</button>
+<div class="pagebox">
+<h2>💊 మందు స్కానర్ / Medicine Scanner</h2>
+<p>పురుగుల మందు లేదా పశువుల టాబ్లెట్ ఫోటో తీసి వివరాలు చదవండి.</p>
+
+<label>మందు రకం ఎంచుకోండి</label>
+<select id="medicineType">
+<option value="పంటకు సంబంధించిన పురుగుల మందు">🌱 పంట / పురుగుల మందు</option>
+<option value="పశువులకు సంబంధించిన మందు లేదా టాబ్లెట్">🐄 పశువుల మందు / టాబ్లెట్</option>
+<option value="తెలియని మందు">❓ తెలియదు</option>
+</select>
+
+<button class="action" onclick="startMedicineCamera()">📷 LIVE CAMERA OPEN</button>
+<div class="cameraBox">
+<video id="medicineCamera" autoplay playsinline class="hidden"></video>
+<canvas id="medicineCanvas" class="hidden"></canvas>
+<button class="action" id="captureBtn" onclick="captureMedicinePhoto()" disabled>📸 ఫోటో తీయండి</button>
+<button class="action" onclick="stopMedicineCamera()">⏹ కెమెరా ఆపండి</button>
+</div>
+
+<div class="info">కెమెరా అనుమతి అడిగినప్పుడు Allow / అనుమతించండి నొక్కండి. వెనుక కెమెరా తెరుచుకుంటుంది.</div>
+
+<h3>🖼️ గ్యాలరీ నుంచి ఫోటో ఎంచుకోండి</h3>
+<input type="file" id="medicinePhoto" accept="image/*">
+<img id="medicinePreview" class="hidden" alt="Medicine photo preview">
+
+<button class="action" onclick="scanMedicine()">🔍 ఫోటో / లేబుల్ స్కాన్ చేయండి</button>
+<button class="action" onclick="scanMedicineQR()">▦ QR / BARCODE SCAN</button>
+
+<div id="scanStatus" class="info">ఫోటో తీసిన తర్వాత లేదా ఎంచుకున్న తర్వాత స్కాన్ చేయండి.</div>
+
+<h3>📋 మందు వివరాలు</h3>
+<div id="medicineResult" class="info">స్కాన్ చేసిన సమాచారం ఇక్కడ కనిపిస్తుంది.</div>
+<button class="action" onclick="speakMedicine()">🔊 తెలుగులో వినండి</button>
+
+<div class="info">
+⚠️ ఫోటో లేదా QR ఆధారంగా మందు పేరు/లేబుల్‌లోని సమాచారం మాత్రమే చదవగలం. మందు సరైనదా, మోతాదు ఎంత, పంటకు లేదా పశువుకు వాడవచ్చా అనే విషయాలను వ్యవసాయ అధికారి లేదా పశువైద్యుడితో నిర్ధారించుకోండి. OCR తప్పులు చేయవచ్చు.
+</div>
+</div>
+</section>
 
 <section class="page" id="land"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
 <h2>📐 పొలం కొలతలు</h2>
@@ -172,11 +211,11 @@ footer small{display:block;font-size:10px;letter-spacing:1.5px;color:#bce8c8}
 <div class="info">ఈ యాప్ వైద్య పరికరం కాదు. ఆరోగ్య సమస్యలకు వైద్యుడిని సంప్రదించండి.</div>
 </div></section>
 
-<section class="page" id="cameraPage"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
+<section class="page" id="cameraPage"><button class="back" onclick="stopGeneralCamera();goHome()">← Dashboard</button><div class="pagebox">
 <h2>📷 కెమెరా</h2>
-<button class="action" onclick="startCamera()">కెమెరా ప్రారంభించండి</button>
-<video id="camera" autoplay playsinline></video>
-<button class="action" onclick="stopCamera()">కెమెరా ఆపండి</button>
+<button class="action" onclick="startGeneralCamera()">కెమెరా ప్రారంభించండి</button>
+<video id="cameraPageVideo" autoplay playsinline></video>
+<button class="action" onclick="stopGeneralCamera()">కెమెరా ఆపండి</button>
 </div></section>
 
 <section class="page" id="safety"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
@@ -197,14 +236,15 @@ Developed and created by<br>
 </footer>
 
 <script>
-let currentPosition=null,landPoints=[],cameraStream=null;
+let currentPosition=null,landPoints=[],cameraStream=null,medicineStream=null,generalStream=null;
+let selectedMedicineImage=null,medicineText='';
 const $=id=>document.getElementById(id);
 
 function openPage(id){
- document.getElementById('dashboard').style.display='none';
+ $('dashboard').style.display='none';
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  $(id).classList.add('active');
- history.pushState({page:id},'', '#'+id);
+ history.pushState({page:id},'','#'+id);
  window.scrollTo(0,0);
 }
 function goHome(){
@@ -289,17 +329,157 @@ function shareLocation(){
  if(navigator.share)navigator.share({title:'My Location',url});
  else prompt('లొకేషన్ లింక్',url);
 }
-async function startCamera(){
+
+/* GENERAL CAMERA */
+async function startGeneralCamera(){
  try{
- if(!navigator.mediaDevices?.getUserMedia)throw new Error('Camera not supported');
- cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
- $('camera').srcObject=cameraStream;
- }catch(e){alert('కెమెరా తెరవలేకపోయాం: '+e.message);}
+ generalStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+ const v=$('cameraPageVideo');
+ if($('cameraPage').classList.contains('active'))v.srcObject=generalStream;
+ else $('camera').srcObject=generalStream;
+ }catch(e){alert('కెమెరా అనుమతి ఇవ్వండి: '+e.message);}
 }
-function stopCamera(){
- if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());
- cameraStream=null;$('camera').srcObject=null;
+function stopGeneralCamera(){
+ if(generalStream)generalStream.getTracks().forEach(t=>t.stop());
+ generalStream=null;
+ if($('cameraPageVideo'))$('cameraPageVideo').srcObject=null;
+ if($('camera'))$('camera').srcObject=null;
 }
+
+/* MEDICINE CAMERA */
+async function startMedicineCamera(){
+ try{
+ stopMedicineCamera();
+ medicineStream=await navigator.mediaDevices.getUserMedia({
+  video:{facingMode:{ideal:'environment'}},audio:false
+ });
+ const v=$('medicineCamera');
+ v.srcObject=medicineStream;
+ v.classList.remove('hidden');
+ $('captureBtn').disabled=false;
+ $('scanStatus').textContent='కెమెరా ప్రారంభమైంది. మందు లేబుల్‌ను స్పష్టంగా చూపించి ఫోటో తీయండి.';
+ await v.play();
+ }catch(e){
+ $('scanStatus').textContent='కెమెరా తెరవలేకపోయాం. Browserలో Camera permission Allow చేయండి. '+e.message;
+ }
+}
+function stopMedicineCamera(){
+ if(medicineStream)medicineStream.getTracks().forEach(t=>t.stop());
+ medicineStream=null;
+ $('medicineCamera').srcObject=null;
+ $('medicineCamera').classList.add('hidden');
+ $('captureBtn').disabled=true;
+}
+function showMedicineImage(file){
+ if(!file||!file.type.startsWith('image/')){
+  alert('దయచేసి ఫోటో ఫైల్ ఎంచుకోండి');
+  return;
+ }
+ selectedMedicineImage=file;
+ const url=URL.createObjectURL(file);
+ $('medicinePreview').src=url;
+ $('medicinePreview').classList.remove('hidden');
+ $('scanStatus').textContent='ఫోటో సిద్ధంగా ఉంది. ఇప్పుడు స్కాన్ నొక్కండి.';
+}
+$('medicinePhoto').addEventListener('change',e=>{
+ const file=e.target.files&&e.target.files[0];
+ if(file)showMedicineImage(file);
+});
+function captureMedicinePhoto(){
+ const v=$('medicineCamera'),c=$('medicineCanvas');
+ if(!medicineStream||!v.videoWidth){alert('ముందుగా కెమెరా ప్రారంభించండి');return;}
+ c.width=v.videoWidth;c.height=v.videoHeight;
+ c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+ c.toBlob(blob=>{
+  if(!blob){alert('ఫోటో తీయలేకపోయాం');return;}
+  const file=new File([blob],'medicine-photo.jpg',{type:'image/jpeg'});
+  showMedicineImage(file);
+  stopMedicineCamera();
+ },'image/jpeg',0.92);
+}
+
+/* READ MEDICINE LABEL WITH OCR */
+async function scanMedicine(){
+ if(!selectedMedicineImage){
+  alert('ముందుగా కెమెరాతో ఫోటో తీయండి లేదా గ్యాలరీ నుంచి ఫోటో ఎంచుకోండి');
+  return;
+ }
+ $('scanStatus').textContent='ఫోటోలోని అక్షరాలను చదువుతోంది. దయచేసి వేచి ఉండండి...';
+ $('medicineResult').textContent='స్కాన్ జరుగుతోంది...';
+ try{
+  if(!window.Tesseract){
+   await new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    s.onload=resolve;s.onerror=()=>reject(new Error('OCR library load కాలేదు. Internet connection చూడండి.'));
+    document.head.appendChild(s);
+   });
+  }
+  const result=await Tesseract.recognize(selectedMedicineImage,'eng',{
+   logger:m=>{
+    if(m.status)$('scanStatus').textContent='చదువుతోంది: '+m.status+' '+Math.round((m.progress||0)*100)+'%';
+   }
+  });
+  medicineText=(result.data.text||'').trim();
+  if(!medicineText){
+   $('medicineResult').textContent='ఫోటోలో అక్షరాలు స్పష్టంగా కనిపించలేదు. మరోసారి దగ్గరగా, వెలుతురులో ఫోటో తీయండి.';
+  }else{
+   $('medicineResult').textContent=
+    'ఎంచుకున్న రకం: '+$('medicineType').value+
+    '\n\nఫోటోలో చదివిన లేబుల్ సమాచారం:\n'+medicineText+
+    '\n\nగమనిక: ఇది ఫోటో నుంచి చదివిన అక్షరాలు మాత్రమే. మందు ఉపయోగం, జంతువుకు సరిపోతుందా, మోతాదు వంటి విషయాలు నిపుణుడితో నిర్ధారించండి.';
+  }
+  $('scanStatus').textContent='స్కాన్ పూర్తయింది.';
+ }catch(e){
+  $('scanStatus').textContent='స్కాన్ చేయలేకపోయాం: '+e.message;
+  $('medicineResult').textContent='ఇంటర్నెట్ కనెక్షన్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.';
+ }
+}
+
+/* QR AND BARCODE LIVE SCAN */
+async function scanMedicineQR(){
+ if(!('BarcodeDetector' in window)){
+  $('scanStatus').textContent='ఈ బ్రౌజర్‌లో QR live scan సదుపాయం లేదు. Chrome తాజా వెర్షన్‌లో ప్రయత్నించండి లేదా QR scanner యాప్ వాడండి.';
+  return;
+ }
+ try{
+  const detector=new BarcodeDetector({formats:['qr_code','ean_13','ean_8','code_128','upc_a','upc_e']});
+  if(!medicineStream)await startMedicineCamera();
+  if(!medicineStream)return;
+  $('scanStatus').textContent='QR / Barcode కెమెరా ముందు చూపించండి...';
+  const video=$('medicineCamera');
+  const check=async()=>{
+   if(!medicineStream)return;
+   try{
+    const codes=await detector.detect(video);
+    if(codes.length){
+     const value=codes[0].rawValue;
+     $('medicineResult').textContent='QR / Barcode సమాచారం:\n'+value+
+      '\n\nఈ కోడ్‌లో ఉన్న సమాచారం మాత్రమే గుర్తించబడింది. మందు భద్రత, ఉపయోగం, మోతాదు నిపుణుడితో నిర్ధారించండి.';
+     $('scanStatus').textContent='QR / Barcode గుర్తించబడింది.';
+     stopMedicineCamera();
+     return;
+    }
+   }catch(e){}
+   if(medicineStream)setTimeout(check,500);
+  };
+  setTimeout(check,500);
+ }catch(e){
+  $('scanStatus').textContent='QR scan ప్రారంభం కాలేదు: '+e.message;
+ }
+}
+
+function speakMedicine(){
+ const text=$('medicineResult').textContent;
+ if(!text||text.includes('ఇక్కడ కనిపిస్తుంది')){alert('ముందుగా మందు స్కాన్ చేయండి');return;}
+ if(!('speechSynthesis' in window)){alert('ఈ ఫోన్‌లో వాయిస్ సదుపాయం లేదు');return;}
+ speechSynthesis.cancel();
+ const msg=new SpeechSynthesisUtterance(text);
+ msg.lang='te-IN';
+ msg.rate=0.9;
+ speechSynthesis.speak(msg);
+}
+
 async function loadQuake(){
  $('quakeInfo').textContent='సమాచారం లోడ్ అవుతోంది...';
  try{
