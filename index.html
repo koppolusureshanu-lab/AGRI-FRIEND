@@ -2,620 +2,147 @@
 <html lang="te">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#14532d">
-<meta name="description" content="AGRI FRIEND - Farmer Safety and Weather App">
-<link rel="manifest" href="./manifest.json">
-<title>AGRI FRIEND</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#075b3b">
+<title>AGRI FRIEND – రైతు మిత్రుడు</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f3f8f1;color:#183323;font:15px system-ui}
-header{background:linear-gradient(135deg,#14532d,#23834b);color:white;padding:22px 18px;border-radius:0 0 22px 22px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{background:white;color:#14532d;border-radius:14px;padding:10px;font-size:28px}
-h1{font-size:23px;margin:0} header p{margin:4px 0}
-main{max-width:900px;margin:auto;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
-.card{background:white;border:1px solid #e2ebdf;border-radius:16px;padding:16px;margin:0;box-shadow:0 3px 12px #173d1810;min-width:0}
-/* Full-width sections; remaining features appear as grid tiles */
-main>.card:nth-child(1),main>.card:nth-child(2),main>.card:nth-child(3),main>.card:nth-child(4),main>.card:nth-child(5),main>.card:nth-child(10),main>.card:nth-child(13){grid-column:1/-1}
-h2{font-size:18px;margin:0 0 12px}
-label{display:block;font-weight:650;font-size:13px;margin:10px 0 5px}
-input,select{width:100%;padding:12px;border:1px solid #cbd9c9;border-radius:10px;font:inherit;background:white;color:#183323}
-button{border:0;border-radius:11px;padding:12px;background:#14532d;color:white;font-weight:700;font-size:14px;cursor:pointer}
-.secondary{background:#e8f2e7;color:#14532d}.danger{background:#b91c1c}.gold{background:#eab308;color:#392d00}
-.wide{width:100%;margin-top:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.status{padding:11px;border-radius:10px;background:#edf7eb;color:#245a2c;margin:10px 0;font-weight:600;overflow-wrap:anywhere}
-.muted,.hint{font-size:13px;color:#647568}
-.weather-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.weather-box{background:#edf7eb;padding:13px;border-radius:12px}
-.weather-box strong{display:block;font-size:19px;margin-top:5px}
-.big-temp{font-size:34px;font-weight:800;color:#14532d}
-.alert{background:#fff1f0;color:#a11b16}
-.warning-card{border-left:5px solid #d97706}
-footer{text-align:center;padding:25px 10px;color:#647568;line-height:1.8}
-.creator{font-weight:800;color:#14532d}
-button:active{transform:scale(.98)}
-@media(max-width:400px){main{padding:10px;gap:9px}.card{padding:12px}.grid,.weather-grid{grid-template-columns:1fr 1fr}}
-@media(min-width:700px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* Health & smartwatch panel */
-#af-health{grid-column:1/-1;background:#f0faf2;border:2px solid #b7dfc2;border-radius:16px;padding:16px;color:#183323}
-#af-health .af-actions,#af-health .af-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-#af-health .af-stat{background:#fff;border-radius:12px;padding:12px;text-align:center}
-#af-health .af-stat strong{display:block;font-size:22px;color:#14532d;margin-top:5px}
-#af-health button{border:0;border-radius:10px;padding:12px;background:#14532d;color:white;font-weight:700;width:100%;margin:5px 0}
-#af-health button.af-secondary{background:#e8f2e7;color:#14532d}
-#af-health button.af-danger{background:#b91c1c}
-#af-health .af-status{padding:11px;background:#fff;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
-#af-health .af-note{font-size:12px;line-height:1.5;color:#5b6b60}
+:root{--green:#075b3b;--deep:#043d2d;--mint:#e9f7ef;--line:#cfe5d8;--blue:#168bd2;--gold:#f6c64b;--ink:#163329;--muted:#62766d;--red:#d92e45}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Telugu",sans-serif;background:#f1f7f3;color:var(--ink);padding-bottom:24px}.app{max-width:760px;margin:auto;min-height:100vh;background:linear-gradient(160deg,#063c35 0,#087348 38%,#eaf6ee 38.1%,#f6faf7 100%);padding:18px 14px 30px}.hero{text-align:center;color:white;padding:24px 8px 18px}.brand{font-size:clamp(27px,7vw,39px);font-weight:900;letter-spacing:.4px;text-shadow:0 3px 8px #001d18}.tagline{font-size:17px;color:#d9fff0;margin-top:5px}.top-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 8px}.btn,.lang{border:0;border-radius:16px;padding:12px 17px;font-weight:800;font-size:15px;cursor:pointer}.lang{background:#fff;color:#10251c}.btn{background:#fff;color:#123b2b}.btn.primary{background:linear-gradient(135deg,#56d0e8,#1888d5);color:#062f3b}.btn.green{background:var(--green);color:white}.btn.red{background:var(--red);color:white}.btn.gold{background:#ffd45b;color:#3e2d00}.btn.small{padding:9px 12px;font-size:13px;border-radius:12px}.panel{background:#fff;border:1px solid #dcebe1;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 7px 22px #073e2610}.panel h2,.panel h3{margin:0 0 12px;color:var(--green)}.clock{background:#ffffff20;border:1px solid #ffffff55;border-radius:22px;color:#fff;text-align:center;padding:15px;margin:12px 0 18px;font-size:18px;backdrop-filter:blur(8px)}.clock strong{display:block;font-size:25px}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px;margin:8px 0}.field label{font-size:13px;font-weight:800;color:#355849}.field input,.field select,.field textarea{width:100%;border:1px solid #cbded2;border-radius:12px;padding:12px;font:inherit;background:#fbfefc;color:#173a2b;min-width:0}.family-head,.family-row{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;align-items:center}.family-row{margin:7px 0}.family-row input{min-width:0;width:100%;padding:10px;border:1px solid #cbded2;border-radius:10px}.remove{border:0;background:#ffe8e8;color:#b32132;border-radius:9px;padding:9px}.locationline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#3c5e4c;font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.tile{border:1px solid #c8e2d3;border-radius:23px;background:linear-gradient(145deg,#fff,#eaf7ef);padding:16px 10px;min-height:148px;text-align:center;box-shadow:0 7px 17px #164e3010;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#174532}.tile:active{transform:scale(.98)}.tile .emoji{font-size:39px;line-height:1.2}.tile b{font-size:16px}.tile span:last-child{font-size:12px;color:#647b6d}.page{display:none}.page.active{display:block}.page-head{display:flex;align-items:center;gap:9px;margin:8px 0 14px}.page-head h2{margin:0;font-size:21px;color:var(--green);flex:1}.back{border:0;border-radius:12px;padding:10px 13px;background:#e0f1e7;color:#075b3b;font-weight:900}.notice{padding:12px;border-radius:13px;background:#fff7df;border:1px solid #f0d98b;color:#644c12;font-size:13px;line-height:1.55;margin:10px 0}.info{padding:12px;border-radius:13px;background:#eaf5ff;border:1px solid #c9e1f5;color:#16476b;font-size:13px;line-height:1.55;margin:10px 0}.danger{background:#fff0f1;border-color:#f3c4ca;color:#8a1c2c}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.result{background:#f3faf5;border:1px solid #d5e9dc;border-radius:14px;padding:12px;margin:10px 0;white-space:pre-wrap;line-height:1.6}.muted{color:var(--muted);font-size:13px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.symptoms{display:grid;grid-template-columns:1fr 1fr;gap:8px}.symptoms label{background:#f3faf5;border:1px solid #dcebe1;border-radius:12px;padding:10px;font-size:14px}.symptoms input{margin-right:6px}.photo-preview{max-width:100%;max-height:220px;border-radius:14px;display:none;margin-top:10px}.footer{text-align:center;color:#6b8175;font-size:12px;padding:20px 6px}.hide{display:none!important}
+@media(min-width:620px){.app{padding:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:165px}.profile-grid{grid-template-columns:1fr 1fr 1fr}}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">🌾</div><div><h1>AGRI FRIEND</h1><p id="tagline">రైతుకు తోడు… రైతు ప్రాణానికి రక్షణ</p></div></div></header>
-
-<main>
-<div class="card"><h2 id="languageTitle">భాష ఎంచుకోండి</h2><select id="language"><option value="te">తెలుగు</option><option value="en">English</option></select></div>
-<div class="card"><h2 id="clockTitle">📅 తేదీ & సమయం</h2><div class="status" id="clock">--</div></div>
-
-<div class="card">
-<h2 id="welcome">రైతుకు స్వాగతం</h2>
-<label id="accountLabel">ఖాతా రకం</label>
-<select id="account"><option value="Farmer" id="farmerOption">రైతు</option><option value="Family" id="familyOption">కుటుంబ సభ్యులు</option></select>
-<label id="nameLabel">పేరు</label><input id="personName" placeholder="మీ పేరు నమోదు చేయండి">
-<label id="phoneLabel">అత్యవసర సంప్రదింపు ఫోన్ నంబర్</label><input id="emergencyPhone" type="tel" placeholder="ఫోన్ నంబర్">
-<button class="wide" id="saveProfile">వివరాలు సేవ్ చేయండి</button>
-</div>
-
-<div class="card">
-<h2 id="weatherTitle">🌦️ నా ప్రదేశం వాతావరణం</h2>
-<div class="status" id="placeName">మీ ప్రదేశం తెలుసుకోవడానికి బటన్ నొక్కండి.</div>
-<div class="big-temp" id="temperature">--°C</div>
-<p id="weatherDescription" class="muted">వాతావరణ సమాచారం కోసం GPS అవసరం.</p>
-<div class="weather-grid">
-<div class="weather-box"><span id="rainLabel">🌧️ వర్షం అవకాశం</span><strong id="rainChance">--%</strong></div>
-<div class="weather-box"><span id="humidityLabel">💧 తేమ</span><strong id="humidity">--%</strong></div>
-<div class="weather-box"><span id="windLabel">💨 గాలి వేగం</span><strong id="wind">-- km/h</strong></div>
-<div class="weather-box"><span id="thunderLabel">⚡ పిడుగుల సమాచారం</span><strong id="thunder">--</strong></div>
-</div>
-<div class="status" id="weatherAlert">వాతావరణ సమాచారం ఇక్కడ కనిపిస్తుంది.</div>
-<button class="wide" id="refreshWeather">📍 నా ప్రస్తుత ఊరు & వాతావరణం తెలుసుకోండి</button>
-<p class="hint" id="weatherHint">మీరు ఊరు మారినప్పుడు GPS ద్వారా కొత్త ప్రదేశం తెలుసుకోవచ్చు.</p>
-</div>
-
-<div class="card">
-<h2 id="earthquakeTitle">🌍 భూకంప సమాచారం</h2>
-<div class="status" id="earthquakeStatus">భూకంప సమాచారం లోడ్ అవుతోంది...</div>
-<div id="earthquakeList" class="muted"></div>
-<button class="wide secondary" id="refreshEarthquake">భూకంప సమాచారం మళ్లీ చూడండి</button>
-<p class="hint" id="earthquakeHint">USGS అందించే ఇటీవలి భూకంప సమాచారం. ఇది అధికారిక అత్యవసర హెచ్చరిక సేవ కాదు.</p>
-</div>
-
-<div class="card">
-<h2 id="safetyTitle">భద్రతా విధానం</h2>
-<div class="grid"><button id="manualBtn">మాన్యువల్ భద్రత</button><button class="secondary" id="autoBtn">GPS విధానం</button></div>
-<div class="status" id="modeStatus">మాన్యువల్ భద్రత విధానం ప్రారంభమైంది.</div>
-<p class="hint" id="modeHint">GPS ద్వారా ప్రదేశాన్ని తెలుసుకోవచ్చు. ప్రమాదాలను యాప్ స్వయంగా గుర్తించదు.</p>
-</div>
-
-<div class="card warning-card">
-<h2 id="electricTitle">⚡ విద్యుత్ ప్రమాద హెచ్చరిక</h2>
-<p id="electricInfo">పడిపోయిన విద్యుత్ తీగలు, తెగిన వైర్లు మరియు తడి విద్యుత్ పరికరాలకు దూరంగా ఉండండి.</p>
-<button class="wide danger" id="electricBtn">⚡ విద్యుత్ ప్రమాద హెచ్చరిక</button>
-</div>
-
-<div class="card warning-card">
-<h2 id="snakeTitle">🐍 పాము ప్రమాద హెచ్చరిక</h2>
-<p id="snakeInfo">పొలాల్లో, గడ్డి మరియు రాళ్ల దగ్గర జాగ్రత్తగా ఉండండి. పామును తాకవద్దు.</p>
-<button class="wide gold" id="snakeBtn">🐍 పాము జాగ్రత్త హెచ్చరిక</button>
-</div>
-
-<div class="card">
-<h2 id="sosTitle">🆘 SOS అత్యవసర సహాయం</h2>
-<p class="muted" id="sosInfo">మీరు సేవ్ చేసిన సంప్రదింపు నంబర్‌కు మీ ప్రదేశంతో SMS సిద్ధం అవుతుంది.</p>
-<button class="wide danger" id="sosBtn">🆘 SOS SMS పంపండి</button>
-<p class="hint" id="sosHint">SMS యాప్ తెరుచుకుంటుంది. సందేశం పంపడానికి మీరు Send నొక్కాలి.</p>
-</div>
-
-<div class="card">
-<h2 id="locationTitle">ప్రదేశ సమాచారం</h2>
-<div class="status" id="gpsStatus">ప్రదేశం ఇంకా తెలుసుకోలేదు</div>
-<div class="grid"><button class="secondary" id="locBtn">నా ప్రదేశం తెలుసుకోండి</button><button class="secondary" id="shareBtn">ప్రదేశం షేర్ చేయండి</button></div>
-<p class="hint" id="coords">GPS వివరాలు ఇక్కడ కనిపిస్తాయి.</p>
-</div>
-
-<div class="card">
-<h2 id="shareAppTitle">📲 AGRI FRIEND యాప్ షేర్ చేయండి</h2>
-<p id="shareAppInfo">ఈ యాప్ లింక్‌ను మీ స్నేహితులు, రైతులు మరియు కుటుంబ సభ్యులతో పంచుకోండి.</p>
-<button class="wide" id="shareAppBtn">📲 యాప్ షేర్ చేయండి</button>
-<button class="wide secondary" id="copyAppBtn">యాప్ లింక్ కాపీ చేయండి</button>
-</div>
-
-<section id="af-health">
-  <h2>❤️ HEALTH & UNIVERSAL SMARTWATCH</h2>
-  <p class="af-note">Bluetooth LE ద్వారా మద్దతున్న Smartwatchలను వెతుకుతుంది. ప్రతి వాచ్ అన్ని వివరాలను పంచుకోదు.</p>
-  <div class="af-actions">
-    <button id="af-watch-connect">⌚ Find / Connect Watch</button>
-    <button class="af-secondary" id="af-watch-disconnect">Disconnect</button>
+<div class="app">
+<header class="hero" id="hero">
+  <div class="brand">🌾 AGRI FRIEND</div>
+  <div class="tagline" data-te="రైతు మిత్రుడు – మీ భద్రత, మీ సమాచారం" data-en="Farmer's Friend – Your Safety, Your Information">రైతు మిత్రుడు – మీ భద్రత, మీ సమాచారం</div>
+  <div class="top-actions">
+    <select class="lang" id="language" aria-label="Language"><option value="te">తెలుగు</option><option value="en">English</option></select>
+    <button class="btn" id="shareBtn">📤 Share App</button>
   </div>
-  <div class="af-status" id="af-watch-status">Watch not connected</div>
-  <div class="af-stats">
-    <div class="af-stat">Heart Rate<strong id="af-hr">--</strong><small>BPM</small></div>
-    <div class="af-stat">SpO₂<strong id="af-o2">--</strong><small>%</small></div>
-    <div class="af-stat">Blood Pressure<strong id="af-bp">--</strong><small>mmHg</small></div>
-    <div class="af-stat">Battery<strong id="af-battery">--</strong><small>%</small></div>
+</header>
+
+<section id="home">
+  <div class="panel">
+    <h2 data-te="👨‍🌾 రైతు వివరాలు" data-en="👨‍🌾 Farmer Details">👨‍🌾 రైతు వివరాలు</h2>
+    <div class="profile-grid">
+      <div class="field"><label data-te="రైతు పేరు" data-en="Farmer name">రైతు పేరు</label><input id="farmerName" placeholder="మీ పేరు"></div>
+      <div class="field"><label data-te="ఫోన్ నంబర్" data-en="Phone number">ఫోన్ నంబర్</label><input id="farmerPhone" type="tel" inputmode="numeric" maxlength="15" placeholder="Mobile number"></div>
+    </div>
+    <h3 data-te="👪 కుటుంబ సభ్యుల వివరాలు" data-en="👪 Family Members">👪 కుటుంబ సభ్యుల వివరాలు</h3>
+    <div id="familyList"></div>
+    <div class="actions"><button class="btn small green" id="addFamily">＋ కుటుంబ సభ్యుడిని చేర్చండి</button><button class="btn small" id="saveProfile">💾 వివరాలు సేవ్ చేయండి</button></div>
+    <div class="muted" id="saveStatus" aria-live="polite"></div>
   </div>
-  <p class="af-note">ECG ఈ సాధారణ Bluetooth కోడ్ ద్వారా చదవబడదు. BP/SpO₂ కూడా వాచ్ ప్రామాణిక Bluetooth సేవలను అందిస్తేనే వస్తాయి. “Not shared” అంటే వాచ్ ఆ డేటాను ఈ యాప్‌కు ఇవ్వడం లేదు.</p>
-  <hr>
-  <h3>📱 Phone Fall Alert</h3>
-  <p class="af-note">ఫోన్ మీ దగ్గర ఉన్నప్పుడు, యాప్ తెరిచి ఉన్నప్పుడు మాత్రమే కదలికలను గమనిస్తుంది. అనుమానాస్పద కదలిక వచ్చినప్పుడు SOSకి ముందు నిర్ధారణ అడుగుతుంది.</p>
-  <div class="af-actions">
-    <button id="af-fall-on">Enable Fall Detection</button>
-    <button class="af-secondary" id="af-fall-off">Stop Monitoring</button>
+
+  <div class="clock">
+    <strong id="dateText">01/01/2027</strong>
+    <strong id="timeText">--:--:--</strong>
+    <div class="locationline" style="justify-content:center;color:white;margin-top:6px">📍 <span id="locationText">లొకేషన్ పొందడానికి అనుమతి ఇవ్వండి</span></div>
+    <div class="actions" style="justify-content:center"><button class="btn small" id="getLocation">📍 లొకేషన్ పొందండి</button></div>
   </div>
-  <div class="af-status" id="af-fall-status">Fall detection is off</div>
-  <button class="af-danger" id="af-health-sos">🆘 HEALTH SOS SMS</button>
-  <p class="af-note">ఇది వైద్య పరికరం కాదు. పడిపోవడాన్ని తప్పుగా గుర్తించవచ్చు లేదా గుర్తించకపోవచ్చు. BP తగ్గడం లేదా గుండెపోటును ఫోన్/వాచ్ ఖచ్చితంగా ముందుగా గుర్తించలేవు.</p>
+
+  <div class="grid" id="folderGrid">
+    <button class="tile" data-page="weather"><span class="emoji">🌤️</span><b>వాతావరణ సమాచారం</b><span>Weather Report</span></button>
+    <button class="tile" data-page="rain"><span class="emoji">🌧️</span><b>వర్షం హెచ్చరిక</b><span>Rain Alert</span></button>
+    <button class="tile" data-page="earthquake"><span class="emoji">🌍</span><b>భూకంప సమాచారం</b><span>Earthquake Updates</span></button>
+    <button class="tile" data-page="sos"><span class="emoji">🆘</span><b>అత్యవసర SOS</b><span>Family Alert</span></button>
+    <button class="tile" data-page="snake"><span class="emoji">🐍</span><b>పాము ప్రమాదం</b><span>Snake Safety</span></button>
+    <button class="tile" data-page="electric"><span class="emoji">⚡</span><b>విద్యుత్ ప్రమాదం</b><span>Electric Safety</span></button>
+    <button class="tile" data-page="pesticide"><span class="emoji">🧪</span><b>పురుగుమందుల ప్రమాదం</b><span>Pesticide Emergency</span></button>
+    <button class="tile" data-page="market"><span class="emoji">📈</span><b>మార్కెట్ ధరలు</b><span>Market Rates</span></button>
+    <button class="tile" data-page="crop"><span class="emoji">🌱</span><b>పంట ఆరోగ్యం</b><span>Plantix తరహా సహాయం</span></button>
+    <button class="tile" data-page="buffalo"><span class="emoji">🐃</span><b>గేదెల ఆరోగ్యం</b><span>Buffalo Health</span></button>
+    <button class="tile" data-page="watch"><span class="emoji">⌚</span><b>స్మార్ట్‌వాచ్ సహాయం</b><span>Smartwatch Support</span></button>
+    <button class="tile" data-page="family"><span class="emoji">👪</span><b>కుటుంబ వివరాలు</b><span>Family Contacts</span></button>
+  </div>
 </section>
 
-
-<div class="card">
-<h2>🌧️ వర్షం హెచ్చరిక / Rain Alert</h2>
-<div class="status" id="rainReport">వర్ష సూచన కోసం ప్రదేశాన్ని తెలుసుకోండి.</div>
-<button class="wide" id="rainBtn">🌧️ వర్షం రిపోర్ట్ చూడండి</button>
-<div id="rainDetails" class="muted"></div>
+<section class="page" id="weather">
+  <div class="page-head"><button class="back" data-home>← Home</button><h2>🌤️ వాతావరణ సమాచారం</h2></div>
+  <div class="panel"><p>మీ ప్రస్తుత GPS లొకేషన్ ఆధారంగా వాతావరణం పొందండి.</p><button class="btn primary" id="loadWeather">వాతావరణం చూడండి</button><div id="weatherResult" class="result">లొకేషన్ అనుమతి ఇచ్చి బటన్ నొక్కండి.</div><div class="muted">సమాచారం Open-Meteo సేవ నుంచి; ఇంటర్నెట్ అవసరం.</div></div>
+</section>
+<section class="page" id="rain">
+  <div class="page-head"><button class="back" data-home>← Home</button><h2>🌧️ వర్షం హెచ్చరిక</h2></div>
+  <div class="panel"><button class="btn primary" id="loadRain">వర్ష సూచన చూడండి</button><div id="rainResult" class="result">తదుపరి 7 రోజుల వర్ష సూచన ఇక్కడ కనిపిస్తుంది.</div><div class="notice">వర్ష సూచన అంచనా మాత్రమే. వ్యవసాయ పనులకు ముందు స్థానిక వాతావరణ శాఖ హెచ్చరికలను కూడా పరిశీలించండి.</div></div>
+</section>
+<section class="page" id="earthquake">
+  <div class="page-head"><button class="back" data-home>← Home</button><h2>🌍 భూకంప సమాచారం</h2></div>
+  <div class="panel"><p>తాజా ప్రపంచ భూకంపాల సమాచారం USGS feed నుంచి.</p><button class="btn primary" id="loadQuakes">తాజా వివరాలు చూడండి</button><div id="quakeResult" class="result">ఇంటర్నెట్‌తో తాజా వివరాలు లోడ్ చేయండి.</div></div>
+</section>
+<section class="page" id="sos">
+  <div class="page-head"><button class="back" data-home>← Home</button><h2>🆘 అత్యవసర SOS</h2></div>
+  <div class="panel"><div class="notice danger">అత్యవసర పరిస్థితిలో వెంటనే సురక్షిత ప్రదేశానికి వెళ్లండి. ఈ బటన్ మీ ఫోన్‌లో SMS/WhatsApp పంపే స్క్రీన్‌ను తెరుస్తుంది; మీ అనుమతి లేకుండా సందేశం పంపదు.</div><button class="btn red" id="sendSOS">🆘 కుటుంబ సభ్యులకు SOS పంపండి</button><div id="sosResult" class="result">కుటుంబ నంబర్లు ముందుగా సేవ్ చేయండి. GPS లొకేషన్ అందుబాటులో ఉంటే సందేశంలో జతచేస్తుంది.</div></div>
+</section>
+<section class="page" id="snake">
+  <div class="page-head"><button class="back" data-home>← Home</button><h2>🐍 పాము ప్రమాదం</h2></div>
+  <div class="panel"><div class="notice danger">పామును తాకవద్దు, పట్టుకోవద్దు, దగ్గరకు వెళ్లవద్దు. సురక్షిత దూరానికి వెళ్లండి. కాటు అయితే వెంటనే ఆసుపత్రికి వెళ్లండి; గాయాన్ని కోయడం/విషం పీల్చడం చేయవద్దు.</div><p>పాము కనిపించిన ప్రదేశం గురించి కుటుంబానికి సమాచారం పంపండి.</p><button class="btn primary" id="snakeAlert">📍 పాము కనిపించింది – కుటుంబానికి సమాచారం</button><div class="muted">ఫోన్ కెమెరా ఒక్కటే పామును నమ్మకంగా గుర్తించలేదు. ఈ వెర్షన్ ఆటోమేటిక్ పాము గుర్తింపు చేయదు.</div></div>
+</section>
+<section class="page" id="electric">
+  <div class="page-head"><button class="back" data-home>← Home</button><h2>⚡ విద్యుత్ ప్రమాదం</h2></div>
+  <div class="panel"><div class="notice danger">పడిపోయిన విద్యుత్ తీగలు, ట్రాన్స్‌ఫార్మర్ లేదా తడి విద్యుత్ పరికరాలను తాకవద్దు. దూరంగా ఉండి విద్యుత్ శాఖకు సమాచారం ఇవ్వండి.</div><button class="btn primary" id="electricAlert">⚡ ప్రమాద స్థలం కుటుంబానికి పంపండి</button><div class="muted">కెమెరా ద్వారా విద్యుత్ ప్రమాదాన్ని ఆటోమేటిక్‌గా నిర్ధారించే సదుపాయం ఈ వెర్షన్‌లో లేదు.</div></div>
+</section>
+<section class="page" id="pesticide">
+  <div class="page-head"><button class="back" data-home>← Home</button><h2>🧪 పురుగుమందుల ప్రమాదం</h2></div>
+  <div class="panel"><div class="notice danger"><b>ఎవరైనా పురుగుమందు తాగితే లేదా విష ప్రభావ లక్షణాలు ఉంటే:</b> వెంటనే అత్యవసర వైద్య సహాయం పొందండి. వాంతి చేయించవద్దు. మందు డబ్బా/లేబుల్‌ను వైద్యులకు చూపించండి. వ్యక్తిని ఒంటరిగా వదలవద్దు.</div><button class="btn red" id="pesticideSOS">కుటుంబ సభ్యులకు ప్రమాద అలర్ట్</button><p class="muted">ఫోన్ లేదా సాధారణ స్మార్ట్‌వాచ్ వాసనను గుర్తించలేదు. ప్రత్యేక రసాయన సెన్సార్ లేకుండా పురుగుమందు తాగినట్లు నిర్ధారించడం సాధ్యం కాదు. ఈ యాప్ అలాంటి గుర్తింపు చేస్తున్నట్లు చెప్పదు.</p></div>
+</section>
+<section class="page" id="market">
+  <div class="page-head"><button class="back" data-home>← Home</button><h2>📈 మార్కెట్ ధరలు</h2></div>
+  <div class="panel"><p>ప్రభుత్వ Agmarknet మార్కెట్ ధరల వెబ్‌సైట్ తెరవండి.</p><div class="actions"><button class="btn primary" id="openAgmark">Agmarknet ధరలు</button><button class="btn green" id="openEnam">e-NAM మార్కెట్</button></div><div class="notice">ఈ యాప్‌లో అన్ని ప్రాంతాల ప్రత్యక్ష ధరలు చూపించాలంటే ధృవీకరించిన మార్కెట్ డేటా API అవసరం. API కనెక్షన్ లేకుండా ధరలు కల్పించి చూపించము.</div></div>
+</section>
+<section class="page" id="crop">
+  <div class="page-head"><button class="back" data-home>← Home</button><h2>🌱 పంట ఆరోగ్యం</h2></div>
+  <div class="panel"><p>పంట/ఆకు ఫోటో ఎంచుకోండి. లక్షణాలను గుర్తించి ప్రాథమిక మార్గదర్శకం పొందండి.</p><div class="field"><label>పంట ఫోటో</label><input type="file" id="cropPhoto" accept="image/*" capture="environment"><img id="cropPreview" class="photo-preview" alt="Crop preview"></div><div class="field"><label>పంట పేరు</label><input id="cropName" placeholder="ఉదా: మిరప, పత్తి, వరి"></div><b>కనిపిస్తున్న లక్షణాలు ఎంచుకోండి</b><div class="symptoms" id="cropSymptoms"><label><input type="checkbox" value="ఆకులపై మచ్చలు">ఆకులపై మచ్చలు</label><label><input type="checkbox" value="ఆకులు పసుపు రంగు">ఆకులు పసుపు రంగు</label><label><input type="checkbox" value="ఆకులు ముడుచుకోవడం">ఆకులు ముడుచుకోవడం</label><label><input type="checkbox" value="పురుగులు కనిపించడం">పురుగులు కనిపించడం</label><label><input type="checkbox" value="మొక్క వాడిపోవడం">మొక్క వాడిపోవడం</label><label><input type="checkbox" value="కాండం కుళ్ళడం">కాండం కుళ్ళడం</label></div><button class="btn primary" id="cropAdvice">సలహా పొందండి</button><div id="cropResult" class="result">ఫోటో, లక్షణాలు నమోదు చేసిన తర్వాత ప్రాథమిక సూచనలు ఇక్కడ వస్తాయి.</div><div class="notice">ఇది లక్షణాల ఆధారిత ప్రాథమిక సమాచారం మాత్రమే; ఫోటోను AI ద్వారా నిర్ధారించే Plantix సేవ కాదు. మందు వాడే ముందు స్థానిక వ్యవసాయ అధికారి/నిపుణుడిని సంప్రదించండి.</div></div>
+</section>
+<section class="page" id="buffalo">
+  <div class="page-head"><button class="back" data-home>← Home</button><h2>🐃 గేదెల ఆరోగ్యం</h2></div>
+  <div class="panel"><p>గేదెల్లో కనిపిస్తున్న లక్షణాలు ఎంచుకోండి.</p><div class="field"><label>వయస్సు / వివరాలు (ఐచ్ఛికం)</label><input id="buffaloInfo" placeholder="ఉదా: 4 సంవత్సరాలు, పాలిచ్చేది"></div><div class="symptoms" id="buffaloSymptoms"><label><input type="checkbox" value="ఆహారం తినకపోవడం">ఆహారం తినకపోవడం</label><label><input type="checkbox" value="జ్వరం / నీరసం">జ్వరం / నీరసం</label><label><input type="checkbox" value="పాలు తగ్గడం">పాలు తగ్గడం</label><label><input type="checkbox" value="పొదుగు వాపు / నొప్పి">పొదుగు వాపు / నొప్పి</label><label><input type="checkbox" value="విరేచనాలు">విరేచనాలు</label><label><input type="checkbox" value="శ్వాస ఇబ్బంది">శ్వాస ఇబ్బంది</label><label><input type="checkbox" value="కడుపు ఉబ్బరం">కడుపు ఉబ్బరం</label><label><input type="checkbox" value="నడవలేకపోవడం">నడవలేకపోవడం</label></div><button class="btn primary" id="buffaloAdvice">ఆరోగ్య సమాచారం పొందండి</button><div id="buffaloResult" class="result">లక్షణాలు ఎంచుకుని బటన్ నొక్కండి.</div><div class="notice danger">శ్వాస ఇబ్బంది, తీవ్రమైన కడుపు ఉబ్బరం, నిలబడలేకపోవడం, రక్తస్రావం లేదా అకస్మాత్తుగా కుప్పకూలడం ఉంటే వెంటనే పశువైద్యుడిని పిలవండి. ఈ యాప్ వ్యాధిని నిర్ధారించదు; మందుల మోతాదు సూచించదు.</div><div class="actions"><button class="btn green" id="vetSearch">పశువైద్యుడిని వెతకండి</button></div></div>
+</section>
+<section class="page" id="watch">
+  <div class="page-head"><button class="back" data-home>← Home</button><h2>⌚ స్మార్ట్‌వాచ్ సహాయం</h2></div>
+  <div class="panel"><p>సపోర్ట్ చేసే స్మార్ట్‌వాచ్/ఫోన్‌కు అనుగుణంగా మాత్రమే ఈ ఫీచర్లు పనిచేస్తాయి.</p><ul><li>కుటుంబానికి SOS, లొకేషన్ పంపడం</li><li>వాతావరణం, వర్ష హెచ్చరికలు</li><li>హార్ట్ రేట్ / SpO₂ వంటి సెన్సార్ రీడింగ్స్ (పరికరం ఉంటే)</li><li>పడిపోవడం గుర్తింపు (వాచ్ మద్దతు ఉంటే)</li></ul><div class="notice">అన్ని వాచ్‌లు BP కొలవవు. వాచ్ రీడింగ్స్ వైద్య నిర్ధారణ కాదు; గుండెపోటును ముందుగా ఖచ్చితంగా గుర్తిస్తాయని హామీ ఇవ్వలేము.</div></div>
+</section>
+<section class="page" id="family">
+  <div class="page-head"><button class="back" data-home>← Home</button><h2>👪 కుటుంబ వివరాలు</h2></div>
+  <div class="panel"><p>కుటుంబ సభ్యుల పేర్లు, ఫోన్ నంబర్లు హోమ్ పేజీలో మార్చి సేవ్ చేయవచ్చు.</p><button class="btn primary" data-home>హోమ్‌కు వెళ్లండి</button></div>
+</section>
+<div class="footer">AGRI FRIEND • రైతు మిత్రుడు<br>Created by Suresh Krishna</div>
 </div>
-
-<div class="card">
-<h2>☠️ పురుగుల మందు ప్రమాదం / Pesticide Danger</h2>
-<p>ప్రత్యేకంగా మద్దతున్న chemical sensor పరికరం కనెక్ట్ అయితేనే కొన్ని రసాయన ఆవిరులను గుర్తించగలదు. ఫోన్ స్వయంగా వాసన గుర్తించదు.</p>
-<div class="status" id="chemicalStatus">Chemical sensor కనెక్ట్ కాలేదు.</div>
-<button class="wide danger" id="chemicalHelp">☠️ ప్రమాద సహాయం అలర్ట్ సిద్ధం చేయి</button>
-</div>
-
-<div class="card">
-<h2>⚡ విద్యుత్ ప్రమాద రిపోర్ట్</h2>
-<p>తెగిన తీగలు లేదా పడిపోయిన స్తంభాలు కనిపిస్తే దూరంగా ఉండి ఫోటో/లొకేషన్‌ను కుటుంబ సభ్యులతో పంచుకోండి.</p>
-<button class="wide danger" id="electricReport">⚡ విద్యుత్ ప్రమాదం రిపోర్ట్</button>
-</div>
-
-<div class="card">
-<h2>🐍 పాము ప్రమాద రిపోర్ట్</h2>
-<p>కెమెరా/ఫోన్ ఒక్కటే పాము లేదని నిర్ధారించలేదు. పాము కనిపిస్తే దూరంగా వెళ్లండి.</p>
-<button class="wide gold" id="snakeReport">🐍 పాము కనిపించింది – అలర్ట్ సిద్ధం చేయి</button>
-</div>
-
-<div class="card">
-<h2>🌾 నేటి మార్కెట్ ధరలు / Today's Market Rates</h2>
-<label>పంట పేరు</label><input id="cropName" placeholder="ఉదా: వరి, పత్తి, మిర్చి">
-<label>మార్కెట్ / జిల్లా</label><input id="marketPlace" placeholder="ఉదా: అద్దంకి, ఒంగోలు">
-<div class="status" id="marketStatus">ధరలు అధికారిక తాజా మూలం నుంచి ధృవీకరించాలి.</div>
-<button class="wide" id="marketSearch">🔎 మార్కెట్ ధరల సమాచారం వెతకండి</button>
-<p class="hint">ధరలు మారుతుంటాయి. తేదీ, మార్కెట్ పేరు, అధికారిక మూలం ధృవీకరించకుండా పంట అమ్మకపు నిర్ణయం తీసుకోవద్దు.</p>
-</div>
-
-<div class="card">
-<h2>👨‍👩‍👧 కుటుంబ సభ్యులు & అత్యవసర రైతు నెట్‌వర్క్</h2>
-<p class="hint">కుటుంబ సభ్యుల నంబర్లు సేవ్ చేయండి. ఈ పరికరంలోనే నిల్వ ఉంటాయి.</p>
-<div id="familyRows"></div>
-<button class="wide secondary" id="addFamily">+ కుటుంబ సభ్యుడిని చేర్చండి</button>
-<button class="wide" id="saveFamily">కుటుంబ వివరాలు సేవ్ చేయండి</button>
-<label>దగ్గరలోని రైతుల ఫోన్ నంబర్లు (కామాలతో వేరు చేయండి)</label>
-<input id="nearbyPhones" placeholder="ఉదా: 98xxxxxxx, 99xxxxxxx">
-<button class="wide danger" id="sendNetworkAlert">🚨 కుటుంబం + దగ్గరి రైతులకు SOS సందేశం సిద్ధం చేయి</button>
-<div class="hint">ఇది SMS యాప్‌ను తెరుస్తుంది; పంపే ముందు మీరు పరిశీలించి Send నొక్కాలి. ఆటోమేటిక్ ప్రసారం లేదా live tracking కోసం సురక్షిత backend, అనుమతులు అవసరం.</div>
-</div>
-
-<div class="card">
-<h2 id="toolsTitle">భద్రతా సాధనాలు</h2>
-<div class="grid"><button class="secondary" id="vibrateBtn">📳 వైబ్రేషన్ పరీక్ష</button><button class="gold" id="demoBtn">⚠ డెమో హెచ్చరిక</button></div>
-<div class="status" id="alertBox" hidden></div>
-</div>
-
-<div class="card">
-<h2 id="guidanceTitle">ముఖ్యమైన భద్రతా సూచనలు</h2>
-<ul id="guidance"><li>పడిపోయిన విద్యుత్ తీగలకు దూరంగా ఉండండి.</li><li>పాములను తాకవద్దు, చంపడానికి ప్రయత్నించవద్దు.</li><li>పిడుగులు పడుతున్నప్పుడు ఇంటి లోపల ఉండండి.</li><li>ఒంటరిగా పనిచేసేటప్పుడు కుటుంబ సభ్యులకు తెలియజేయండి.</li></ul>
-<p class="hint" id="disclaimer">ఈ యాప్ భద్రతా సహాయకం మాత్రమే. నిజమైన ప్రమాదాలను స్వయంగా గుర్తించదు.</p>
-</div>
-</main>
-
-<footer>AGRI FRIEND · 🌱<div class="creator">Created &amp; Developed by<br>KOPPOLU SURESH KRISHNA</div></footer>
-
 <script>
 const $=id=>document.getElementById(id);
-const words={
-te:{
-tagline:"రైతుకు తోడు… రైతు ప్రాణానికి రక్షణ",languageTitle:"భాష ఎంచుకోండి",clockTitle:"📅 తేదీ & సమయం",
-welcome:"రైతుకు స్వాగతం",accountLabel:"ఖాతా రకం",farmer:"రైతు",family:"కుటుంబ సభ్యులు",
-nameLabel:"పేరు",namePlaceholder:"మీ పేరు నమోదు చేయండి",phoneLabel:"అత్యవసర సంప్రదింపు ఫోన్ నంబర్",phonePlaceholder:"ఫోన్ నంబర్",
-save:"వివరాలు సేవ్ చేయండి",saved:"వివరాలు సేవ్ అయ్యాయి.",weatherTitle:"🌦️ నా ప్రదేశం వాతావరణం",
-rainLabel:"🌧️ వర్షం అవకాశం",humidityLabel:"💧 తేమ",windLabel:"💨 గాలి వేగం",thunderLabel:"⚡ పిడుగుల సమాచారం",
-refreshWeather:"📍 నా ప్రస్తుత ఊరు & వాతావరణం తెలుసుకోండి",weatherHint:"ఊరు మారినప్పుడు GPS ద్వారా కొత్త ప్రదేశం తెలుసుకోవచ్చు.",
-weatherLoading:"వాతావరణ సమాచారం తెస్తోంది...",weatherError:"వాతావరణ సమాచారం అందుబాటులో లేదు. ఇంటర్నెట్ తనిఖీ చేయండి.",
-weatherAlert:"ప్రస్తుత సమాచారం ప్రకారం ప్రత్యేక హెచ్చరిక లేదు.",rainAlert:"వర్షం పడే అవకాశం ఉంది. జాగ్రత్తగా ఉండండి.",
-stormAlert:"⚠️ ఉరుములు / పిడుగుల సూచన ఉంది. సురక్షితమైన భవనంలో ఉండండి.",
-earthquakeTitle:"🌍 భూకంప సమాచారం",earthquakeLoading:"భూకంప సమాచారం లోడ్ అవుతోంది...",
-earthquakeNone:"ఇటీవలి భూకంప సమాచారం అందుబాటులో లేదు.",earthquakeError:"భూకంప సమాచారం పొందలేకపోయాం.",
-earthquakeRefresh:"భూకంప సమాచారం మళ్లీ చూడండి",earthquakeHint:"USGS అందించే ఇటీవలి భూకంప సమాచారం. ఇది అధికారిక అత్యవసర హెచ్చరిక సేవ కాదు.",
-safetyTitle:"భద్రతా విధానం",manual:"మాన్యువల్ భద్రత",auto:"GPS విధానం",manualStatus:"మాన్యువల్ భద్రత విధానం ప్రారంభమైంది.",
-autoStatus:"GPS విధానం ప్రారంభమైంది.",modeHint:"GPS ద్వారా ప్రదేశాన్ని తెలుసుకోవచ్చు. ప్రమాదాలను యాప్ స్వయంగా గుర్తించదు.",
-electricTitle:"⚡ విద్యుత్ ప్రమాద హెచ్చరిక",electricInfo:"పడిపోయిన విద్యుత్ తీగలు, తెగిన వైర్లు మరియు తడి విద్యుత్ పరికరాలకు దూరంగా ఉండండి.",
-electricBtn:"⚡ విద్యుత్ ప్రమాద హెచ్చరిక",electricAlert:"⚠️ విద్యుత్ ప్రమాదం ఉండవచ్చు. విద్యుత్ తీగలను తాకవద్దు. సురక్షిత దూరంలో ఉండండి.",
-snakeTitle:"🐍 పాము ప్రమాద హెచ్చరిక",snakeInfo:"పొలాల్లో, గడ్డి మరియు రాళ్ల దగ్గర జాగ్రత్తగా ఉండండి. పామును తాకవద్దు.",
-snakeBtn:"🐍 పాము జాగ్రత్త హెచ్చరిక",snakeAlert:"⚠️ పాము కనిపిస్తే దూరంగా వెళ్లండి. పట్టుకోవడానికి లేదా చంపడానికి ప్రయత్నించవద్దు.",
-sosTitle:"🆘 SOS అత్యవసర సహాయం",sosInfo:"మీరు సేవ్ చేసిన సంప్రదింపు నంబర్‌కు మీ ప్రదేశంతో SMS సిద్ధం అవుతుంది.",
-sos:"🆘 SOS SMS పంపండి",sosHint:"SMS యాప్ తెరుచుకుంటుంది. సందేశం పంపడానికి మీరు Send నొక్కాలి.",
-enterPhone:"ముందుగా సంప్రదింపు ఫోన్ నంబర్ నమోదు చేయండి.",getFirst:"ముందుగా మీ ప్రదేశాన్ని తెలుసుకోండి.",
-locationTitle:"ప్రదేశ సమాచారం",notLocated:"ప్రదేశం ఇంకా తెలుసుకోలేదు",getting:"ప్రదేశం తెలుసుకుంటోంది...",located:"ప్రదేశం లభించింది",
-locationError:"ప్రదేశం లభించలేదు: ",coordinates:"అక్షాంశం",longitude:"రేఖాంశం",getLocation:"నా ప్రదేశం తెలుసుకోండి",
-share:"ప్రదేశం షేర్ చేయండి",coords:"GPS వివరాలు ఇక్కడ కనిపిస్తాయి.",
-shareAppTitle:"📲 AGRI FRIEND యాప్ షేర్ చేయండి",shareAppInfo:"ఈ యాప్ లింక్‌ను మీ స్నేహితులు, రైతులు మరియు కుటుంబ సభ్యులతో పంచుకోండి.",
-shareApp:"📲 యాప్ షేర్ చేయండి",copyApp:"యాప్ లింక్ కాపీ చేయండి",copied:"యాప్ లింక్ కాపీ అయింది.",
-toolsTitle:"భద్రతా సాధనాలు",vibrate:"📳 వైబ్రేషన్ పరీక్ష",demo:"⚠ డెమో హెచ్చరిక",vibrated:"వైబ్రేషన్ పరీక్ష పూర్తయింది.",
-noVibrate:"ఈ ఫోన్‌లో వైబ్రేషన్ అందుబాటులో లేదు.",demoAlert:"డెమో హెచ్చరిక: జాగ్రత్తగా ఉండండి. ఇది నిజమైన ప్రమాద గుర్తింపు కాదు.",
-guidanceTitle:"ముఖ్యమైన భద్రతా సూచనలు",guidance:["పడిపోయిన విద్యుత్ తీగలకు దూరంగా ఉండండి.","పాములను తాకవద్దు, చంపడానికి ప్రయత్నించవద్దు.","పిడుగులు పడుతున్నప్పుడు ఇంటి లోపల ఉండండి.","ఒంటరిగా పనిచేసేటప్పుడు కుటుంబ సభ్యులకు తెలియజేయండి."],
-disclaimer:"ఈ యాప్ భద్రతా సహాయకం మాత్రమే. విద్యుత్ ప్రమాదాలు లేదా పాములను స్వయంగా గుర్తించదు."
-},
-en:{
-tagline:"Your Farming Safety Companion",languageTitle:"Choose Language",clockTitle:"📅 Date & Time",
-welcome:"Welcome, Farmer",accountLabel:"Account Type",farmer:"Farmer",family:"Family",nameLabel:"Name",
-namePlaceholder:"Enter your name",phoneLabel:"Emergency Contact Phone Number",phonePlaceholder:"Phone number",
-save:"Save Details",saved:"Details saved.",weatherTitle:"🌦️ Weather at My Location",
-rainLabel:"🌧️ Rain chance",humidityLabel:"💧 Humidity",windLabel:"💨 Wind speed",thunderLabel:"⚡ Lightning information",
-refreshWeather:"📍 Find My Village & Weather",weatherHint:"GPS can update your location when you travel.",
-weatherLoading:"Loading weather information...",weatherError:"Weather unavailable. Please check your internet.",
-weatherAlert:"No special alert in the current forecast.",rainAlert:"Rain is possible. Please take care.",
-stormAlert:"⚠️ Thunderstorm indication. Stay inside a safe building.",earthquakeTitle:"🌍 Earthquake Information",
-earthquakeLoading:"Loading earthquake information...",earthquakeNone:"No recent earthquake information available.",
-earthquakeError:"Could not get earthquake information.",earthquakeRefresh:"Refresh Earthquake Information",
-earthquakeHint:"Recent USGS earthquake data. Not an official emergency alert service.",safetyTitle:"Safety Mode",
-manual:"Manual Safety",auto:"GPS Mode",manualStatus:"Manual safety mode is active.",autoStatus:"GPS mode is active.",
-modeHint:"GPS can show your location. This app does not automatically detect hazards.",
-electricTitle:"⚡ Electrical Danger Warning",electricInfo:"Stay away from fallen wires, damaged cables and wet electrical equipment.",
-electricBtn:"⚡ Electrical Danger Warning",electricAlert:"⚠️ Possible electrical danger. Never touch wires. Keep a safe distance.",
-snakeTitle:"🐍 Snake Danger Warning",snakeInfo:"Be careful in fields, grass and near stones. Never touch a snake.",
-snakeBtn:"🐍 Snake Safety Warning",snakeAlert:"⚠️ If you see a snake, move away. Do not try to catch or kill it.",
-sosTitle:"🆘 SOS Emergency Help",sosInfo:"Prepare an SMS with your location for your saved emergency contact.",
-sos:"🆘 SEND SOS SMS",sosHint:"Your SMS app will open. You must tap Send to send the message.",
-enterPhone:"Please enter a contact phone number first.",getFirst:"Please get your location first.",
-locationTitle:"Location Information",notLocated:"Location not requested",getting:"Getting location...",located:"Location acquired",
-locationError:"Location unavailable: ",coordinates:"Latitude",longitude:"Longitude",getLocation:"Get My Location",
-share:"Share Location",coords:"GPS details will appear here.",shareAppTitle:"📲 Share AGRI FRIEND App",
-shareAppInfo:"Share this app link with friends, farmers and family members.",shareApp:"📲 Share App",
-copyApp:"Copy App Link",copied:"App link copied.",toolsTitle:"Safety Tools",vibrate:"📳 Vibration Test",
-demo:"⚠ Demo Alert",vibrated:"Vibration test completed.",noVibrate:"Vibration is not available on this phone.",
-demoAlert:"DEMO ALERT: Please be careful. This is not real hazard detection.",guidanceTitle:"Important Safety Guidance",
-guidance:["Stay away from fallen electric wires.","Do not touch or try to kill snakes.","Stay indoors during lightning.","Inform family members when working alone."],
-disclaimer:"This app is a safety companion only. It does not automatically detect electrical dangers or snakes."
-}
-};
-
-let lang=localStorage.getItem("agriLanguage")||"te";
-let position=null,lastWeatherPosition=null,watchId=null;
-function tr(){return words[lang]}
-
-function applyLanguage(){
-const x=tr();document.documentElement.lang=lang;$("language").value=lang;
-const ids={
-tagline:"tagline",languageTitle:"languageTitle",clockTitle:"clockTitle",welcome:"welcome",
-accountLabel:"accountLabel",nameLabel:"nameLabel",phoneLabel:"phoneLabel",save:"saveProfile",
-weatherTitle:"weatherTitle",rainLabel:"rainLabel",humidityLabel:"humidityLabel",windLabel:"windLabel",
-thunderLabel:"thunderLabel",refreshWeather:"refreshWeather",weatherHint:"weatherHint",
-earthquakeTitle:"earthquakeTitle",earthquakeRefresh:"refreshEarthquake",earthquakeHint:"earthquakeHint",
-safetyTitle:"safetyTitle",manual:"manualBtn",auto:"autoBtn",electricTitle:"electricTitle",
-electricInfo:"electricInfo",electricBtn:"electricBtn",snakeTitle:"snakeTitle",snakeInfo:"snakeInfo",
-snakeBtn:"snakeBtn",sosTitle:"sosTitle",sosInfo:"sosInfo",sos:"sosBtn",sosHint:"sosHint",
-locationTitle:"locationTitle",getLocation:"locBtn",share:"shareBtn",shareAppTitle:"shareAppTitle",
-shareAppInfo:"shareAppInfo",shareApp:"shareAppBtn",copyApp:"copyAppBtn",toolsTitle:"toolsTitle",
-vibrate:"vibrateBtn",demo:"demoBtn",guidanceTitle:"guidanceTitle",disclaimer:"disclaimer"
-};
-Object.keys(ids).forEach(k=>$(ids[k]).textContent=x[k]);
-$("farmerOption").textContent=x.farmer;$("familyOption").textContent=x.family;
-$("personName").placeholder=x.namePlaceholder;$("emergencyPhone").placeholder=x.phonePlaceholder;
-$("guidance").innerHTML=x.guidance.map(s=>"<li>"+s+"</li>").join("");
-}
-$("language").onchange=e=>{lang=e.target.value;localStorage.setItem("agriLanguage",lang);applyLanguage();};
-
-try{
-const p=JSON.parse(localStorage.getItem("agriProfile")||"{}");
-$("account").value=p.account||"Farmer";$("personName").value=p.name||"";$("emergencyPhone").value=p.phone||"";
-}catch(e){}
-$("saveProfile").onclick=()=>{
-localStorage.setItem("agriProfile",JSON.stringify({account:$("account").value,name:$("personName").value,phone:$("emergencyPhone").value}));
-alert(tr().saved);
-};
-
-function updateClock(){
-$("clock").textContent=new Date().toLocaleString(lang==="te"?"te-IN":"en-IN",{timeZone:"Asia/Kolkata",dateStyle:"full",timeStyle:"medium"});
-}
-updateClock();setInterval(updateClock,1000);
-
-function getLocation(){
-const x=tr();
-if(!navigator.geolocation){$("gpsStatus").textContent=x.locationError+"GPS not supported";return;}
-$("gpsStatus").textContent=x.getting;$("placeName").textContent=x.getting;
-navigator.geolocation.getCurrentPosition(async p=>{
-position={lat:p.coords.latitude,lon:p.coords.longitude};
-$("gpsStatus").textContent=x.located;
-$("coords").textContent=x.coordinates+": "+position.lat.toFixed(5)+" | "+x.longitude+": "+position.lon.toFixed(5);
-await getVillageName();await getWeather();
-},e=>{
-$("gpsStatus").textContent=x.locationError+e.message;$("placeName").textContent=x.locationError+e.message;
-},{enableHighAccuracy:true,timeout:20000,maximumAge:60000});
-}
-
-async function getVillageName(){
-if(!position)return;
-try{
-const url="https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+position.lat+"&lon="+position.lon+"&zoom=18&addressdetails=1";
-const r=await fetch(url);if(!r.ok)throw new Error("Location lookup failed");
-const d=await r.json(),a=d.address||{};
-const village=a.village||a.hamlet||a.town||a.city||a.suburb||a.county||a.state_district||"";
-const name=[village,a.state,a.country].filter(Boolean).join(", ");
-$("placeName").textContent=name||("GPS: "+position.lat.toFixed(4)+", "+position.lon.toFixed(4));
-}catch(e){$("placeName").textContent="GPS: "+position.lat.toFixed(4)+", "+position.lon.toFixed(4);}
-}
-
-function weatherText(code){
-if(code===0)return lang==="te"?"ఆకాశం నిర్మలంగా ఉంది":"Clear sky";
-if([1,2,3].includes(code))return lang==="te"?"మేఘావృత వాతావరణం":"Cloudy";
-if([45,48].includes(code))return lang==="te"?"పొగమంచు":"Fog";
-if([51,53,55,56,57].includes(code))return lang==="te"?"చినుకులు":"Drizzle";
-if([61,63,65,66,67,80,81,82].includes(code))return lang==="te"?"వర్షం":"Rain";
-if([71,73,75,77,85,86].includes(code))return lang==="te"?"మంచు వర్షం":"Snow";
-if([95,96,99].includes(code))return lang==="te"?"ఉరుములు, పిడుగులు":"Thunderstorm";
-return lang==="te"?"వాతావరణ సమాచారం":"Weather information";
-}
-
-async function getWeather(){
-if(!position)return;$("weatherAlert").textContent=tr().weatherLoading;
-try{
-const url="https://api.open-meteo.com/v1/forecast?latitude="+position.lat+"&longitude="+position.lon+"&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&hourly=precipitation_probability,thunderstorm_probability&forecast_days=1&timezone=auto";
-const r=await fetch(url);if(!r.ok)throw new Error("Weather request failed");
-const d=await r.json(),c=d.current||{},h=d.hourly||{};
-const now=new Date(c.time).getTime();let idx=0,best=Infinity;
-(h.time||[]).forEach((v,i)=>{const diff=Math.abs(new Date(v).getTime()-now);if(diff<best){best=diff;idx=i;}});
-const rain=(h.precipitation_probability||[])[idx],thunder=(h.thunderstorm_probability||[])[idx];
-$("temperature").textContent=(c.temperature_2m??"--")+"°C";
-$("weatherDescription").textContent=weatherText(c.weather_code);
-$("rainChance").textContent=(rain??"--")+"%";$("humidity").textContent=(c.relative_humidity_2m??"--")+"%";
-$("wind").textContent=(c.wind_speed_10m??"--")+" km/h";$("thunder").textContent=thunder==null?"--":thunder+"%";
-let alert=tr().weatherAlert;
-if([95,96,99].includes(c.weather_code)||(thunder??0)>=40)alert=tr().stormAlert;
-else if((rain??0)>=50)alert=tr().rainAlert;
-$("weatherAlert").textContent=alert;lastWeatherPosition={...position};
-}catch(e){$("weatherAlert").textContent=tr().weatherError;}
-}
-$("refreshWeather").onclick=getLocation;$("locBtn").onclick=getLocation;
-
-$("autoBtn").onclick=()=>{
-$("modeStatus").textContent=tr().autoStatus;getLocation();
-if(navigator.geolocation&&watchId===null){
-watchId=navigator.geolocation.watchPosition(async p=>{
-const next={lat:p.coords.latitude,lon:p.coords.longitude};
-const changed=!lastWeatherPosition||Math.abs(next.lat-lastWeatherPosition.lat)>0.01||Math.abs(next.lon-lastWeatherPosition.lon)>0.01;
-position=next;
-if(changed){$("coords").textContent=tr().coordinates+": "+position.lat.toFixed(5)+" | "+tr().longitude+": "+position.lon.toFixed(5);await getVillageName();await getWeather();}
-},e=>{$("gpsStatus").textContent=tr().locationError+e.message;},{enableHighAccuracy:true,maximumAge:120000,timeout:20000});
-}
-};
-$("manualBtn").onclick=()=>{
-$("modeStatus").textContent=tr().manualStatus;
-if(watchId!==null&&navigator.geolocation){navigator.geolocation.clearWatch(watchId);watchId=null;}
-};
-
-function mapLink(){return position?"https://maps.google.com/?q="+position.lat+","+position.lon:"";}
-$("shareBtn").onclick=async()=>{
-if(!position){getLocation();alert(tr().getFirst);return;}
-const url=mapLink();
-if(navigator.share){try{await navigator.share({title:"My location",url});}catch(e){}}
-else{location.href="sms:?body="+encodeURIComponent(url);}
-};
-
-$("sosBtn").onclick=()=>{
-const phone=$("emergencyPhone").value.trim();
-if(!phone){alert(tr().enterPhone);return;}
-if(!position){alert(tr().getFirst);getLocation();return;}
-const name=$("personName").value.trim()||"AGRI FRIEND user";
-const msg="SOS EMERGENCY! "+name+" needs help. Current location: "+mapLink();
-location.href="sms:"+encodeURIComponent(phone)+"?body="+encodeURIComponent(msg);
-};
-
-function showWarning(message){
-$("alertBox").hidden=false;$("alertBox").className="status alert";$("alertBox").textContent=message;
-if(navigator.vibrate)navigator.vibrate([300,150,300]);
-}
-$("electricBtn").onclick=()=>showWarning(tr().electricAlert);
-$("snakeBtn").onclick=()=>showWarning(tr().snakeAlert);
-$("demoBtn").onclick=()=>showWarning(tr().demoAlert);
-
-$("vibrateBtn").onclick=()=>{
-if(navigator.vibrate){navigator.vibrate([250,120,250]);alert(tr().vibrated);}
-else alert(tr().noVibrate);
-};
-
-const APP_URL="https://koppolusureshanu-lab.github.io/AGRI-FRIEND/";
-$("shareAppBtn").onclick=async()=>{
-if(navigator.share){try{await navigator.share({title:"AGRI FRIEND",text:"AGRI FRIEND - Farmer Safety App",url:APP_URL});}catch(e){}}
-else{try{await navigator.clipboard.writeText(APP_URL);alert(tr().copied);}catch(e){prompt("Copy app link:",APP_URL);}}
-};
-$("copyAppBtn").onclick=async()=>{
-try{await navigator.clipboard.writeText(APP_URL);alert(tr().copied);}
-catch(e){prompt("Copy app link:",APP_URL);}
-};
-
-async function getEarthquakes(){
-$("earthquakeStatus").textContent=tr().earthquakeLoading;$("earthquakeList").textContent="";
-try{
-const r=await fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson");
-if(!r.ok)throw new Error("USGS unavailable");
-const d=await r.json(),items=(d.features||[]).slice(0,5);
-if(!items.length){$("earthquakeStatus").textContent=tr().earthquakeNone;return;}
-$("earthquakeStatus").textContent=lang==="te"?"ఇటీవలి భూకంప వివరాలు":"Recent earthquake details";
-$("earthquakeList").innerHTML=items.map(item=>{
-const p=item.properties||{},mag=p.mag==null?"?":p.mag;
-const place=String(p.place||"Unknown location").replace(/[&<>"']/g,"");
-return "<p><b>Magnitude "+mag+"</b><br>"+place+"<br>"+new Date(p.time).toLocaleString()+"</p>";
-}).join("");
-}catch(e){$("earthquakeStatus").textContent=tr().earthquakeError;}
-}
-$("refreshEarthquake").onclick=getEarthquakes;
-
-/* Universal Bluetooth LE watch connection: only standard services are supported. */
-let healthWatch=null,healthGatt=null,fallActive=false,fallLast=0,fallTimer=null;
-const healthSet=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
-async function connectHealthWatch(){
- if(!navigator.bluetooth){healthSet("af-watch-status","Bluetooth LE scanning is not supported in this browser. Try Chrome on Android.");return;}
- try{
-  healthSet("af-watch-status","Searching for Bluetooth devices...");
-  healthWatch=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:["heart_rate","blood_pressure","pulse_oximeter","battery_service"]});
-  healthWatch.addEventListener("gattserverdisconnected",()=>{healthGatt=null;healthSet("af-watch-status","Watch disconnected");});
-  healthGatt=await healthWatch.gatt.connect();
-  healthSet("af-watch-status","Connected: "+(healthWatch.name||"Bluetooth device"));
-  await readHealthHeartRate();await readHealthBP();await readHealthO2();await readHealthBattery();
- }catch(e){healthSet("af-watch-status","Connection failed: "+(e.message||e));}
-}
-async function readHealthHeartRate(){
- try{
-  const s=await healthGatt.getPrimaryService("heart_rate"),c=await s.getCharacteristic("heart_rate_measurement");
-  await c.startNotifications();
-  c.addEventListener("characteristicvaluechanged",e=>{const d=e.target.value,f=d.getUint8(0);healthSet("af-hr",String((f&1)?d.getUint16(1,true):d.getUint8(1)));});
- }catch(e){healthSet("af-hr","Not shared");}
-}
-async function readHealthBP(){
- try{
-  const s=await healthGatt.getPrimaryService("blood_pressure"),c=await s.getCharacteristic("blood_pressure_measurement");
-  await c.startNotifications();
-  c.addEventListener("characteristicvaluechanged",e=>{const d=e.target.value;if(d.byteLength>=7)healthSet("af-bp",Math.round(d.getFloat32(1,true))+"/"+Math.round(d.getFloat32(5,true)));});
- }catch(e){healthSet("af-bp","Not shared");}
-}
-async function readHealthO2(){
- try{
-  const s=await healthGatt.getPrimaryService("pulse_oximeter"),c=await s.getCharacteristic("plx_continuous_measurement");
-  await c.startNotifications();
-  c.addEventListener("characteristicvaluechanged",e=>{const d=e.target.value;if(d.byteLength>=3)healthSet("af-o2",(d.getUint16(1,true)/100).toFixed(1));});
- }catch(e){healthSet("af-o2","Not shared");}
-}
-async function readHealthBattery(){
- try{const s=await healthGatt.getPrimaryService("battery_service"),c=await s.getCharacteristic("battery_level"),v=await c.readValue();healthSet("af-battery",String(v.getUint8(0)));}
- catch(e){healthSet("af-battery","--");}
-}
-function disconnectHealthWatch(){
- try{if(healthWatch&&healthWatch.gatt.connected)healthWatch.gatt.disconnect();}catch(e){}
- healthWatch=null;healthGatt=null;healthSet("af-watch-status","Watch disconnected");
-}
-function prepareHealthSOS(){
- const phone=$("emergencyPhone").value.trim();
- if(!phone){alert(tr().enterPhone);return;}
- const name=$("personName").value.trim()||"AGRI FRIEND user";
- const place=position?" Location: "+mapLink():" Location unavailable; please call me.";
- const message="HEALTH SOS! "+name+" may need immediate assistance."+place;
- location.href="sms:"+encodeURIComponent(phone)+"?body="+encodeURIComponent(message);
-}
-function stopHealthFall(){
- fallActive=false;window.removeEventListener("devicemotion",healthMotionHandler);
- if(fallTimer){clearInterval(fallTimer);fallTimer=null;}
- healthSet("af-fall-status","Fall detection is off");
-}
-function healthMotionHandler(event){
- if(!fallActive)return;
- const a=event.accelerationIncludingGravity||event.acceleration;
- if(!a||a.x==null||a.y==null||a.z==null)return;
- const magnitude=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z),now=Date.now();
- if(magnitude>25&&now-fallLast>15000){
-  fallLast=now;let seconds=15;
-  healthSet("af-fall-status","Possible sudden movement. SOS prompt in 15 seconds. Stop monitoring to cancel.");
-  if(fallTimer)clearInterval(fallTimer);
-  fallTimer=setInterval(()=>{
-   seconds--;
-   if(seconds<=0){
-    clearInterval(fallTimer);fallTimer=null;
-    healthSet("af-fall-status","Possible fall event. Please check the person.");
-    if(navigator.vibrate)navigator.vibrate([500,200,500]);
-    if(confirm("Possible fall detected. Prepare an SOS SMS now?"))prepareHealthSOS();
-   }else healthSet("af-fall-status","Possible fall. SOS prompt in "+seconds+" seconds. Stop monitoring to cancel.");
-  },1000);
- }
-}
-async function startHealthFall(){
- if(!("DeviceMotionEvent" in window)){healthSet("af-fall-status","Motion sensor is not available.");return;}
- try{
-  if(typeof DeviceMotionEvent.requestPermission==="function"){
-   const permission=await DeviceMotionEvent.requestPermission();
-   if(permission!=="granted"){healthSet("af-fall-status","Motion permission denied.");return;}
-  }
-  fallActive=true;window.addEventListener("devicemotion",healthMotionHandler);
-  healthSet("af-fall-status","Monitoring while this app remains open.");
- }catch(e){healthSet("af-fall-status","Could not start monitoring: "+e.message);}
-}
-$("af-watch-connect").onclick=connectHealthWatch;
-$("af-watch-disconnect").onclick=disconnectHealthWatch;
-$("af-fall-on").onclick=startHealthFall;
-$("af-fall-off").onclick=stopHealthFall;
-$("af-health-sos").onclick=prepareHealthSOS;
-
-
-// Family contacts are stored locally on this device. For multi-device sync, configure a secure backend.
-function familyRow(name="",phone=""){
- const wrap=document.createElement("div");wrap.className="grid";wrap.style.margin="8px 0";
- const n=document.createElement("input");n.placeholder="కుటుంబ సభ్యుడి పేరు";n.value=name;
- const p=document.createElement("input");p.placeholder="ఫోన్ నంబర్";p.type="tel";p.value=phone;
- wrap.append(n,p);$("familyRows").append(wrap);
-}
-function loadFamily(){
- let list=[];try{list=JSON.parse(localStorage.getItem("agriFamily")||"[]")}catch(e){}
- $("familyRows").innerHTML="";(list.length?list:[{}]).forEach(x=>familyRow(x.name||"",x.phone||""));
- $("nearbyPhones").value=localStorage.getItem("agriNearbyPhones")||"";
-}
-$("addFamily").onclick=()=>familyRow();
-$("saveFamily").onclick=()=>{
- const rows=[...$("familyRows").children].map(r=>({name:r.children[0].value.trim(),phone:r.children[1].value.trim()})).filter(x=>x.name&&x.phone);
- localStorage.setItem("agriFamily",JSON.stringify(rows));
- localStorage.setItem("agriNearbyPhones",$("nearbyPhones").value.trim());
- alert("కుటుంబ వివరాలు ఈ ఫోన్‌లో సేవ్ అయ్యాయి.");
-};
-function allAlertPhones(){
- let a=[];try{a=JSON.parse(localStorage.getItem("agriFamily")||"[]").map(x=>x.phone)}catch(e){}
- return [...new Set([...a,...(localStorage.getItem("agriNearbyPhones")||"").split(",").map(x=>x.trim()).filter(Boolean)])];
-}
-function emergencyMessage(kind){
- const name=$("personName").value.trim()||"AGRI FRIEND రైతు";
- const loc=position?mapLink():"GPS location unavailable";
- return "AGRI FRIEND ALERT: "+kind+". Farmer: "+name+". Location: "+loc+". Please contact/help immediately.";
-}
-function prepareNetworkSMS(kind){
- const phones=allAlertPhones();
- if(!phones.length){alert("ముందుగా కుటుంబ సభ్యులు / దగ్గరి రైతుల నంబర్లు సేవ్ చేయండి.");return;}
- const body=encodeURIComponent(emergencyMessage(kind));
- // Multiple recipients are not consistently supported by every SMS app; open a composed message for review.
- location.href="sms:"+encodeURIComponent(phones.join(","))+"?body="+body;
-}
-$("chemicalHelp").onclick=()=>prepareNetworkSMS("Possible pesticide emergency");
-$("electricReport").onclick=()=>prepareNetworkSMS("Electrical danger reported");
-$("snakeReport").onclick=()=>prepareNetworkSMS("Snake sighting reported");
-$("sendNetworkAlert").onclick=()=>prepareNetworkSMS("Emergency help needed");
-
-$("rainBtn").onclick=async()=>{
- if(!position){alert("ముందుగా ప్రదేశాన్ని తెలుసుకోండి.");getLocation();return;}
- $("rainReport").textContent="వర్ష సూచన తెస్తోంది...";
- try{
-  const u="https://api.open-meteo.com/v1/forecast?latitude="+position.lat+"&longitude="+position.lon+"&daily=precipitation_probability_max,precipitation_sum,rain_sum&forecast_days=7&timezone=auto";
-  const r=await fetch(u);if(!r.ok)throw new Error("forecast unavailable");
-  const d=await r.json(),days=d.daily||{};
-  const rows=(days.time||[]).map((day,i)=>({day,prob:days.precipitation_probability_max?.[i],mm:days.precipitation_sum?.[i]}));
-  const today=rows[0],yes=(today?.prob??0)>=30;
-  $("rainReport").textContent="ఈరోజు వర్ష అవకాశం: "+(today?.prob??"--")+"% — "+(yes?"వర్షం వచ్చే అవకాశం ఉంది":"వర్ష సూచన తక్కువగా ఉంది");
-  $("rainDetails").innerHTML=rows.map(x=>"<p>"+x.day+" : "+(x.prob??"--")+"% · "+(x.mm??"--")+" mm</p>").join("");
- }catch(e){$("rainReport").textContent="వర్ష సూచన అందుబాటులో లేదు. మళ్లీ ప్రయత్నించండి.";}
-};
-$("marketSearch").onclick=()=>{
- const crop=$("cropName").value.trim(),place=$("marketPlace").value.trim();
- const q=[crop,place,"today mandi market prices Agmarknet"].filter(Boolean).join(" ");
- $("marketStatus").textContent="ధృవీకరించిన తాజా ధరల కోసం అధికారిక Agmarknet / eNAM సమాచారం చూడండి. శోధన: "+q;
- window.open("https://www.google.com/search?q="+encodeURIComponent(q+" official mandi price"),"_blank","noopener");
-};
-loadFamily();
-
-applyLanguage();
-getEarthquakes();
+let gps=null, family=[];
+const translations={te:{},en:{}};
+function save(){const data={name:$('farmerName').value,phone:$('farmerPhone').value,family};localStorage.setItem('agriFriendProfile',JSON.stringify(data));$('saveStatus').textContent='✅ వివరాలు ఈ ఫోన్‌లో సేవ్ అయ్యాయి.'}
+function addFamilyRow(name='',phone=''){const row=document.createElement('div');row.className='family-row';const n=document.createElement('input');n.placeholder='కుటుంబ సభ్యుడి పేరు';n.value=name;const p=document.createElement('input');p.placeholder='ఫోన్ నంబర్';p.type='tel';p.inputMode='numeric';p.value=phone;const del=document.createElement('button');del.className='remove';del.textContent='✕';del.type='button';del.onclick=()=>{row.remove();syncFamily()};n.oninput=p.oninput=syncFamily;row.append(n,p,del);$('familyList').append(row);syncFamily()}
+function syncFamily(){family=[...$('familyList').children].map(r=>({name:r.children[0].value,phone:r.children[1].value}));localStorage.setItem('agriFriendProfile',JSON.stringify({name:$('farmerName').value,phone:$('farmerPhone').value,family}))}
+function loadProfile(){try{const d=JSON.parse(localStorage.getItem('agriFriendProfile')||'{}');$('farmerName').value=d.name||'';$('farmerPhone').value=d.phone||'';family=d.family||[];family.forEach(x=>addFamilyRow(x.name,x.phone));if(!family.length)addFamilyRow()}catch(e){addFamilyRow()}}
+function updateClock(){const d=new Date();$('dateText').textContent=d.toLocaleDateString('en-GB');$('timeText').textContent=d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+setInterval(updateClock,1000);updateClock();loadProfile();
+$('addFamily').onclick=()=>addFamilyRow();$('saveProfile').onclick=save;
+function showPage(id){$('home').classList.add('hide');document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));window.scrollTo(0,0)}
+function goHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('home').classList.remove('hide');window.scrollTo(0,0)}
+document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>showPage(t.dataset.page));document.querySelectorAll('[data-home]').forEach(b=>b.onclick=goHome);
+$('language').onchange=e=>{document.documentElement.lang=e.target.value;document.querySelectorAll('[data-te]').forEach(el=>el.textContent=e.target.value==='en'?el.dataset.en:el.dataset.te)};
+$('shareBtn').onclick=async()=>{const data={title:'AGRI FRIEND',text:'AGRI FRIEND – రైతు మిత్రుడు. రైతుల కోసం ఉపయోగకరమైన సమాచారం.',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.text+' '+data.url);alert('Share text copied')}}catch(e){}};
+function getGPS(){return new Promise((resolve,reject)=>{if(!navigator.geolocation)return reject(Error('ఈ బ్రౌజర్‌లో GPS అందుబాటులో లేదు'));navigator.geolocation.getCurrentPosition(pos=>{gps={lat:pos.coords.latitude,lon:pos.coords.longitude};$('locationText').textContent=gps.lat.toFixed(5)+', '+gps.lon.toFixed(5);resolve(gps)},err=>reject(err),{enableHighAccuracy:true,timeout:15000,maximumAge:60000})})}
+$('getLocation').onclick=async()=>{try{await getGPS();$('locationText').textContent='లొకేషన్ పొందబడింది: '+gps.lat.toFixed(5)+', '+gps.lon.toFixed(5)}catch(e){$('locationText').textContent='లొకేషన్ అనుమతి ఇవ్వండి / GPS ఆన్ చేయండి'}};
+async function ensureGPS(){return gps||await getGPS()}
+async function weatherData(){const g=await ensureGPS();const u=`https://api.open-meteo.com/v1/forecast?latitude=${g.lat}&longitude=${g.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7`;const r=await fetch(u);if(!r.ok)throw Error('వాతావరణ సమాచారం అందలేదు');return r.json()}
+$('loadWeather').onclick=async()=>{const out=$('weatherResult');out.textContent='లోడ్ అవుతోంది...';try{const d=await weatherData(),c=d.current;out.textContent=`ప్రస్తుత ఉష్ణోగ్రత: ${c.temperature_2m}°C\nఅనుభూతి: ${c.apparent_temperature}°C\nతేమ: ${c.relative_humidity_2m}%\nవర్షపాతం: ${c.precipitation} mm\nగాలి వేగం: ${c.wind_speed_10m} km/h\nస్థానిక సమయం: ${c.time}`}catch(e){out.textContent='సమాచారం పొందలేకపోయాం. GPS, ఇంటర్నెట్ తనిఖీ చేయండి.'}};
+$('loadRain').onclick=async()=>{const out=$('rainResult');out.textContent='లోడ్ అవుతోంది...';try{const d=await weatherData();out.textContent=d.daily.time.map((day,i)=>`${day}: ${d.daily.precipitation_probability_max[i]}% వర్ష అవకాశం | కనిష్ఠం ${d.daily.temperature_2m_min[i]}°C, గరిష్ఠం ${d.daily.temperature_2m_max[i]}°C`).join('\n')}catch(e){out.textContent='వర్ష సూచన పొందలేకపోయాం. GPS, ఇంటర్నెట్ తనిఖీ చేయండి.'}};
+$('loadQuakes').onclick=async()=>{const out=$('quakeResult');out.textContent='లోడ్ అవుతోంది...';try{const r=await fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson');const d=await r.json();out.textContent=d.features.slice(0,10).map(x=>`${x.properties.place}\nతీవ్రత: ${x.properties.mag} | ${new Date(x.properties.time).toLocaleString()}`).join('\n\n')||'ఈ సమయంలో వివరాలు లేవు'}catch(e){out.textContent='భూకంప సమాచారం అందలేదు. ఇంటర్నెట్ తనిఖీ చేయండి.'}};
+function contactNumbers(){return family.map(x=>x.phone).filter(x=>x&&x.trim())}
+async function alertFamily(message){let loc='';try{const g=await ensureGPS();loc=`\nలొకేషన్: https://maps.google.com/?q=${g.lat},${g.lon}`}catch(e){loc='\nలొకేషన్ అందుబాటులో లేదు'}const nums=contactNumbers();if(!nums.length){alert('ముందుగా కుటుంబ సభ్యుల ఫోన్ నంబర్లు సేవ్ చేయండి.');return}const body=encodeURIComponent(message+loc);const sms='sms:'+nums.join(',')+'?body='+body;$('sosResult').textContent='సందేశం సిద్ధంగా ఉంది. మీ ఫోన్‌లో Send నొక్కి పంపండి.';location.href=sms}
+$('sendSOS').onclick=()=>alertFamily('అత్యవసర సహాయం కావాలి. దయచేసి వెంటనే నన్ను సంప్రదించండి. – AGRI FRIEND');
+$('snakeAlert').onclick=()=>alertFamily('పాము కనిపించింది. దయచేసి సహాయం చేయండి. దగ్గరకు రావద్దు.');
+$('electricAlert').onclick=()=>alertFamily('విద్యుత్ ప్రమాదం కనిపించింది. దయచేసి సురక్షితంగా సహాయం చేయండి.');
+$('pesticideSOS').onclick=()=>alertFamily('పురుగుమందుల విష ప్రభావం అనుమానం. వెంటనే వైద్య సహాయం ఏర్పాటు చేయండి.');
+$('openAgmark').onclick=()=>window.open('https://agmarknet.gov.in/','_blank');$('openEnam').onclick=()=>window.open('https://enam.gov.in/','_blank');
+$('cropPhoto').onchange=e=>{const f=e.target.files[0];if(f){$('cropPreview').src=URL.createObjectURL(f);$('cropPreview').style.display='block'}};
+$('cropAdvice').onclick=()=>{const s=[...document.querySelectorAll('#cropSymptoms input:checked')].map(x=>x.value),crop=$('cropName').value||'పంట';let msg=`పంట: ${crop}\nగమనించిన లక్షణాలు: ${s.join(', ')||'లక్షణాలు నమోదు చేయలేదు'}\n\nప్రాథమిక సూచనలు:\n• ఆకుల పై/క్రింది భాగాలను పరిశీలించి పురుగు లేదా మచ్చల ఫోటోలు స్పష్టంగా తీసుకోండి.\n• పొలంలో నీరు నిల్వ ఉందా, నేల తేమ, ఎరువుల వాడకం పరిశీలించండి.\n• వ్యాధి సోకిన మొక్కలను గుర్తించి వ్యవసాయ అధికారికి నమూనా/ఫోటో చూపించండి.\n• నిర్ధారణ లేకుండా పురుగుమందు కలపవద్దు; లేబుల్ మోతాదు మించవద్దు.`;if(s.includes('మొక్క వాడిపోవడం'))msg+='\n• వేర్ల వద్ద కుళ్ళు, నీటి కొరత, వేరుపురుగులు ఉన్నాయా నిపుణుడితో పరిశీలించండి.';if(s.includes('పురుగులు కనిపించడం'))msg+='\n• పురుగు ఏది, దాని దశ, ఆకుల నష్టం శాతం నమోదు చేయండి.';$('cropResult').textContent=msg};
+$('buffaloAdvice').onclick=()=>{const s=[...document.querySelectorAll('#buffaloSymptoms input:checked')].map(x=>x.value),info=$('buffaloInfo').value;let msg=`గేదె వివరాలు: ${info||'ఇవ్వలేదు'}\nలక్షణాలు: ${s.join(', ')||'ఎంచుకోలేదు'}\n\nజాగ్రత్తలు:\n• శుభ్రమైన నీరు, పొడి మరియు శుభ్రమైన విశ్రాంతి ప్రదేశం కల్పించండి.\n• ఆహారం, నీరు తాగడం, పేడ, శరీర ఉష్ణోగ్రత, పాల పరిమాణం గమనించి నమోదు చేయండి.\n• కొత్తగా ఇచ్చిన మేత/దాణా వివరాలు పశువైద్యుడికి చెప్పండి.\n• స్వయంగా యాంటీబయాటిక్ లేదా నొప్పి మందులు ఇవ్వవద్దు.`;if(s.includes('పొదుగు వాపు / నొప్పి'))msg+='\n• పాలలో గడ్డలు/రంగు మార్పు ఉంటే పాలు వేరుగా ఉంచి వెంటనే పశువైద్యుడిని సంప్రదించండి.';if(s.includes('కడుపు ఉబ్బరం'))msg+='\n• తీవ్రమైన కడుపు ఉబ్బరం అత్యవసరం; వెంటనే పశువైద్యుడిని పిలవండి.';if(s.includes('శ్వాస ఇబ్బంది')||s.includes('నడవలేకపోవడం'))msg+='\n• ఇది అత్యవసర లక్షణం. వెంటనే పశువైద్య సహాయం పొందండి.';$('buffaloResult').textContent=msg};
+$('vetSearch').onclick=()=>window.open('https://www.google.com/maps/search/veterinary+doctor+near+me/','_blank');
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){const sw=`self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('fetch',e=>{});`;const blob=new Blob([sw],{type:'text/javascript'});navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});}
 </script>
 </body>
 </html>
