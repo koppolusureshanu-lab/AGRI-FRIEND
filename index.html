@@ -54,6 +54,7 @@
     <button class="tile" data-page="crop"><span class="emoji">🌱</span><b>పంట ఆరోగ్యం</b><span>Plantix తరహా సహాయం</span></button>
     <button class="tile" data-page="buffalo"><span class="emoji">🐃</span><b>గేదెల ఆరోగ్యం</b><span>Buffalo Health</span></button>
     <button class="tile" data-page="watch"><span class="emoji">⌚</span><b>స్మార్ట్‌వాచ్ సహాయం</b><span>Smartwatch Support</span></button>
+    <button class="tile" data-page="medicine"><span class="emoji">💊</span><b>మందుల సమాచారం</b><span>Medicine Scanner</span></button>
     <button class="tile" data-page="family"><span class="emoji">👪</span><b>కుటుంబ వివరాలు</b><span>Family Contacts</span></button>
   </div>
 </section>
@@ -76,11 +77,11 @@
 </section>
 <section class="page" id="snake">
   <div class="page-head"><button class="back" data-home>← Home</button><h2>🐍 పాము ప్రమాదం</h2></div>
-  <div class="panel"><div class="notice danger">పామును తాకవద్దు, పట్టుకోవద్దు, దగ్గరకు వెళ్లవద్దు. సురక్షిత దూరానికి వెళ్లండి. కాటు అయితే వెంటనే ఆసుపత్రికి వెళ్లండి; గాయాన్ని కోయడం/విషం పీల్చడం చేయవద్దు.</div><p>పాము కనిపించిన ప్రదేశం గురించి కుటుంబానికి సమాచారం పంపండి.</p><button class="btn primary" id="snakeAlert">📍 పాము కనిపించింది – కుటుంబానికి సమాచారం</button><div class="muted">ఫోన్ కెమెరా ఒక్కటే పామును నమ్మకంగా గుర్తించలేదు. ఈ వెర్షన్ ఆటోమేటిక్ పాము గుర్తింపు చేయదు.</div></div>
+  <div class="panel"><div class="notice danger">పామును తాకవద్దు, పట్టుకోవద్దు, దగ్గరకు వెళ్లవద్దు. సురక్షిత దూరానికి వెళ్లండి. కాటు అయితే వెంటనే ఆసుపత్రికి వెళ్లండి; గాయాన్ని కోయడం/విషం పీల్చడం చేయవద్దు.</div><p>పాము కనిపించిన ప్రదేశం గురించి కుటుంబానికి సమాచారం పంపండి.</p><div class="field"><label>📷 పాము ఫోటో తీయండి</label><input type="file" id="snakePhoto" accept="image/*" capture="environment"><img id="snakePreview" class="photo-preview" alt="Snake photo preview"></div><button class="btn primary" id="snakeAlert">📍 ఫోటోతో కుటుంబానికి అలర్ట్</button><div class="muted">కెమెరా ఫోటో తీస్తుంది. ఈ వెర్షన్ పామును AIతో గుర్తించదు. ఫోటో SMSలో ఆటోమేటిక్‌గా జతకాదు; అలర్ట్‌లో లొకేషన్, ప్రమాద వివరాలు వెళ్తాయి.</div></div>
 </section>
 <section class="page" id="electric">
   <div class="page-head"><button class="back" data-home>← Home</button><h2>⚡ విద్యుత్ ప్రమాదం</h2></div>
-  <div class="panel"><div class="notice danger">పడిపోయిన విద్యుత్ తీగలు, ట్రాన్స్‌ఫార్మర్ లేదా తడి విద్యుత్ పరికరాలను తాకవద్దు. దూరంగా ఉండి విద్యుత్ శాఖకు సమాచారం ఇవ్వండి.</div><button class="btn primary" id="electricAlert">⚡ ప్రమాద స్థలం కుటుంబానికి పంపండి</button><div class="muted">కెమెరా ద్వారా విద్యుత్ ప్రమాదాన్ని ఆటోమేటిక్‌గా నిర్ధారించే సదుపాయం ఈ వెర్షన్‌లో లేదు.</div></div>
+  <div class="panel"><div class="notice danger">పడిపోయిన విద్యుత్ తీగలు, ట్రాన్స్‌ఫార్మర్ లేదా తడి విద్యుత్ పరికరాలను తాకవద్దు. దూరంగా ఉండి విద్యుత్ శాఖకు సమాచారం ఇవ్వండి.</div><div class="field"><label>📷 విద్యుత్ ప్రమాదం ఫోటో తీయండి</label><input type="file" id="electricPhoto" accept="image/*" capture="environment"><img id="electricPreview" class="photo-preview" alt="Electric danger photo preview"></div><button class="btn primary" id="electricAlert">⚡ ఫోటోతో కుటుంబానికి అలర్ట్</button><div class="muted">కెమెరా ఫోటో తీస్తుంది. ప్రమాదాన్ని AIతో నిర్ధారించదు. ఫోటో SMSలో ఆటోమేటిక్‌గా జతకాదు; అలర్ట్‌లో లొకేషన్, ప్రమాద వివరాలు వెళ్తాయి.</div></div>
 </section>
 <section class="page" id="pesticide">
   <div class="page-head"><button class="back" data-home>← Home</button><h2>🧪 పురుగుమందుల ప్రమాదం</h2></div>
@@ -102,6 +103,20 @@
   <div class="page-head"><button class="back" data-home>← Home</button><h2>⌚ స్మార్ట్‌వాచ్ సహాయం</h2></div>
   <div class="panel"><p>సపోర్ట్ చేసే స్మార్ట్‌వాచ్/ఫోన్‌కు అనుగుణంగా మాత్రమే ఈ ఫీచర్లు పనిచేస్తాయి.</p><ul><li>కుటుంబానికి SOS, లొకేషన్ పంపడం</li><li>వాతావరణం, వర్ష హెచ్చరికలు</li><li>హార్ట్ రేట్ / SpO₂ వంటి సెన్సార్ రీడింగ్స్ (పరికరం ఉంటే)</li><li>పడిపోవడం గుర్తింపు (వాచ్ మద్దతు ఉంటే)</li></ul><div class="notice">అన్ని వాచ్‌లు BP కొలవవు. వాచ్ రీడింగ్స్ వైద్య నిర్ధారణ కాదు; గుండెపోటును ముందుగా ఖచ్చితంగా గుర్తిస్తాయని హామీ ఇవ్వలేము.</div></div>
 </section>
+<section class="page" id="medicine">
+  <div class="page-head"><button class="back" data-home>← Home</button><h2>💊 మందుల సమాచారం</h2></div>
+  <div class="panel">
+    <p>మందు ప్యాకెట్ / బాటిల్ లేబుల్ ఫోటో తీయండి లేదా గ్యాలరీ నుంచి ఎంచుకోండి.</p>
+    <div class="field"><label>📷 మందు ఫోటో / Scan medicine label</label><input type="file" id="medicinePhoto" accept="image/*" capture="environment"><img id="medicinePreview" class="photo-preview" alt="Medicine label preview"></div>
+    <div class="field"><label>మందు పేరు / Medicine name</label><input id="medicineName" placeholder="లేబుల్‌పై ఉన్న పేరు నమోదు చేయండి"></div>
+    <div class="field"><label>ఎవరికి / Intended use</label><select id="medicineFor"><option value="crop">🌱 పంటకు / Crop</option><option value="buffalo">🐃 గేదెకు / Buffalo</option><option value="both">రెండింటికీ తెలియదు / Not sure</option></select></div>
+    <div class="field"><label>పంట పేరు లేదా గేదె వివరాలు / Crop or buffalo details</label><input id="medicineDetails" placeholder="ఉదా: మిరప / గేదె"></div>
+    <div class="field"><label>లేబుల్‌లోని క్రియాశీల పదార్థం / Active ingredient (if visible)</label><input id="medicineIngredient" placeholder="లేబుల్ చూసి నమోదు చేయండి"></div>
+    <button class="btn primary" id="medicineInfoBtn">మందు వివరాలు చూపించు / Show medicine details</button>
+    <div class="result" id="medicineResult">మందు పేరు, లేబుల్ వివరాలు నమోదు చేసిన తర్వాత ఇక్కడ చూపిస్తాము.</div>
+    <div class="notice danger">ఫోటో తీయడం మాత్రమే OCR/AI గుర్తింపు కాదు. ఈ వెర్షన్ ఫోటో నుంచి మందును స్వయంగా గుర్తించదు. పంట మందును గేదెకు లేదా పశువుల మందును పంటకు వాడకండి. లేబుల్, మోతాదు, వేచి ఉండే కాలం (withdrawal period) నిర్ధారించకుండా వాడవద్దు. పశువులకు మందు ఇవ్వడానికి పశువైద్యుడిని, పంటకు వ్యవసాయ అధికారిని సంప్రదించండి.</div>
+  </div>
+</section>
 <section class="page" id="family">
   <div class="page-head"><button class="back" data-home>← Home</button><h2>👪 కుటుంబ వివరాలు</h2></div>
   <div class="panel"><p>కుటుంబ సభ్యుల పేర్లు, ఫోన్ నంబర్లు హోమ్ పేజీలో మార్చి సేవ్ చేయవచ్చు.</p><button class="btn primary" data-home>హోమ్‌కు వెళ్లండి</button></div>
@@ -121,7 +136,7 @@ setInterval(updateClock,1000);updateClock();loadProfile();
 $('addFamily').onclick=()=>addFamilyRow();$('saveProfile').onclick=save;
 function showPage(id){$('home').classList.add('hide');document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));window.scrollTo(0,0)}
 function goHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('home').classList.remove('hide');window.scrollTo(0,0)}
-document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>showPage(t.dataset.page));document.querySelectorAll('[data-home]').forEach(b=>b.onclick=goHome);
+document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{const id=t.dataset.page;showPage(id);if(id==='snake')$('snakePhoto').click();if(id==='electric')$('electricPhoto').click()});document.querySelectorAll('[data-home]').forEach(b=>b.onclick=goHome);
 $('language').onchange=e=>{document.documentElement.lang=e.target.value;document.querySelectorAll('[data-te]').forEach(el=>el.textContent=e.target.value==='en'?el.dataset.en:el.dataset.te)};
 $('shareBtn').onclick=async()=>{const data={title:'AGRI FRIEND',text:'AGRI FRIEND – రైతు మిత్రుడు. రైతుల కోసం ఉపయోగకరమైన సమాచారం.',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.text+' '+data.url);alert('Share text copied')}}catch(e){}};
 function getGPS(){return new Promise((resolve,reject)=>{if(!navigator.geolocation)return reject(Error('ఈ బ్రౌజర్‌లో GPS అందుబాటులో లేదు'));navigator.geolocation.getCurrentPosition(pos=>{gps={lat:pos.coords.latitude,lon:pos.coords.longitude};$('locationText').textContent=gps.lat.toFixed(5)+', '+gps.lon.toFixed(5);resolve(gps)},err=>reject(err),{enableHighAccuracy:true,timeout:15000,maximumAge:60000})})}
@@ -134,8 +149,11 @@ $('loadQuakes').onclick=async()=>{const out=$('quakeResult');out.textContent='�
 function contactNumbers(){return family.map(x=>x.phone).filter(x=>x&&x.trim())}
 async function alertFamily(message){let loc='';try{const g=await ensureGPS();loc=`\nలొకేషన్: https://maps.google.com/?q=${g.lat},${g.lon}`}catch(e){loc='\nలొకేషన్ అందుబాటులో లేదు'}const nums=contactNumbers();if(!nums.length){alert('ముందుగా కుటుంబ సభ్యుల ఫోన్ నంబర్లు సేవ్ చేయండి.');return}const body=encodeURIComponent(message+loc);const sms='sms:'+nums.join(',')+'?body='+body;$('sosResult').textContent='సందేశం సిద్ధంగా ఉంది. మీ ఫోన్‌లో Send నొక్కి పంపండి.';location.href=sms}
 $('sendSOS').onclick=()=>alertFamily('అత్యవసర సహాయం కావాలి. దయచేసి వెంటనే నన్ను సంప్రదించండి. – AGRI FRIEND');
-$('snakeAlert').onclick=()=>alertFamily('పాము కనిపించింది. దయచేసి సహాయం చేయండి. దగ్గరకు రావద్దు.');
-$('electricAlert').onclick=()=>alertFamily('విద్యుత్ ప్రమాదం కనిపించింది. దయచేసి సురక్షితంగా సహాయం చేయండి.');
+function previewPhoto(inputId,previewId){$(inputId).onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;$(previewId).src=URL.createObjectURL(f);$(previewId).style.display='block';};}
+previewPhoto('snakePhoto','snakePreview');previewPhoto('electricPhoto','electricPreview');previewPhoto('medicinePhoto','medicinePreview');
+$('snakeAlert').onclick=()=>{if(!$('snakePhoto').files.length){$('snakePhoto').click();return}alertFamily('పాము కనిపించింది. ఫోటో తీసుకున్నాను. దయచేసి సహాయం చేయండి. పాముకు దగ్గరకు వెళ్లవద్దు.');};
+$('electricAlert').onclick=()=>{if(!$('electricPhoto').files.length){$('electricPhoto').click();return}alertFamily('విద్యుత్ ప్రమాదం కనిపించింది. ఫోటో తీసుకున్నాను. దయచేసి సురక్షితంగా సహాయం చేయండి. ప్రమాద స్థలానికి దగ్గరగా వెళ్లవద్దు.');};
+$('medicineInfoBtn').onclick=()=>{const name=$('medicineName').value.trim(),forWho=$('medicineFor').value,details=$('medicineDetails').value.trim(),ingredient=$('medicineIngredient').value.trim();if(!name){$('medicineResult').textContent='దయచేసి మందు పేరు లేబుల్ నుంచి నమోదు చేయండి.';return}const use=forWho==='crop'?'పంటకు సంబంధించిన మందు అని మీరు ఎంచుకున్నారు.':forWho==='buffalo'?'గేదెకు సంబంధించిన మందు అని మీరు ఎంచుకున్నారు.':'వాడే జీవి/పంట ఇంకా నిర్ధారించలేదు.';$('medicineResult').textContent=`మందు పేరు: ${name}\nఎంచుకున్న వర్గం: ${use}\nపంట / గేదె వివరాలు: ${details||'నమోదు చేయలేదు'}\nక్రియాశీల పదార్థం: ${ingredient||'నమోదు చేయలేదు'}\n\nఈ వివరాలు మీరు నమోదు చేసిన లేబుల్ సమాచారం మాత్రమే. ఈ యాప్ మందు ప్రయోజనం లేదా సరైన మోతాదును ధృవీకరించలేదు. లేబుల్‌పై ఉన్న పంట/జంతువు, మోతాదు, వాడే విధానం, harvest/milk withdrawal period తప్పనిసరిగా నిపుణుడితో నిర్ధారించండి.`};
 $('pesticideSOS').onclick=()=>alertFamily('పురుగుమందుల విష ప్రభావం అనుమానం. వెంటనే వైద్య సహాయం ఏర్పాటు చేయండి.');
 $('openAgmark').onclick=()=>window.open('https://agmarknet.gov.in/','_blank');$('openEnam').onclick=()=>window.open('https://enam.gov.in/','_blank');
 $('cropPhoto').onchange=e=>{const f=e.target.files[0];if(f){$('cropPreview').src=URL.createObjectURL(f);$('cropPreview').style.display='block'}};
