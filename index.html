@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="te">
 <head>
@@ -91,6 +90,10 @@ video,img{width:100%;border-radius:12px;margin-top:10px;background:#111}
 <div class="tile" onclick="openPage('cameraPage')"><span class="emoji">📷</span><b>కెమెరా<br>Camera</b></div>
 <div class="tile" onclick="openPage('safety')"><span class="emoji">🛡️</span><b>భద్రతా సూచనలు<br>Safety</b></div>
 <div class="tile" onclick="openPage('settings')"><span class="emoji">⚙️</span><b>సెట్టింగ్స్<br>Settings</b></div>
+<div class="tile" onclick="shareApp()">
+<span class="emoji">📤</span>
+<b>యాప్ షేర్ చేయండి<br>SHARE APP</b>
+</div>
 </div>
 </section>
 
@@ -510,6 +513,27 @@ function changeLanguage(){
  const l=$('language').value;
  document.documentElement.lang=l;
  alert(l==='en'?'Some labels remain in Telugu in this version.':'తెలుగు ఎంపిక చేయబడింది');
+}
+
+/* SHARE APP */
+async function shareApp(){
+ const appUrl='https://koppolusureshanu-lab.github.io/AGRI-FRIEND/';
+ try{
+  if(navigator.share){
+   await navigator.share({
+    title:'AGRI FRIEND',
+    text:'🌾 AGRI FRIEND యాప్‌ను ఉపయోగించండి.',
+    url:appUrl
+   });
+  }else if(navigator.clipboard){
+   await navigator.clipboard.writeText(appUrl);
+   alert('యాప్ లింక్ కాపీ అయింది. WhatsAppలో పంపించండి.');
+  }else{
+   prompt('ఈ లింక్‌ను కాపీ చేసి షేర్ చేయండి:',appUrl);
+  }
+ }catch(e){
+  if(e.name!=='AbortError')prompt('యాప్ లింక్:',appUrl);
+ }
 }
 </script>
 </body>
