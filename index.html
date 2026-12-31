@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="te">
 <head>
@@ -102,14 +103,39 @@ video,img{width:100%;border-radius:12px;margin-top:10px;background:#111}
 <button class="action" onclick="getGPS()">నా ప్రస్తుత వాతావరణం తెలుసుకోండి</button>
 </div></section>
 
-<section class="page" id="market"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
-<h2>📈 మార్కెట్ ధరలు</h2>
-<label>రాష్ట్రం</label><select id="state"><option>Andhra Pradesh</option><option>Telangana</option></select>
-<label>జిల్లా</label><input id="district" placeholder="జిల్లా పేరు నమోదు చేయండి">
-<p>తాజా మార్కెట్ ధరలను అధికారిక వెబ్‌సైట్లలో చూడండి.</p>
-<a href="https://agmarknet.gov.in/" target="_blank"><button class="action">AGMARKNET తెరవండి</button></a>
-<a href="https://www.enam.gov.in/" target="_blank"><button class="action">e-NAM తెరవండి</button></a>
-</div></section>
+<!-- MARKET RATES -->
+<section class="page" id="market">
+<button class="back" onclick="goHome()">← Dashboard</button>
+<div class="pagebox">
+<h2>📈 మార్కెట్ ధరలు / Market Rates</h2>
+<label>రాష్ట్రం / State</label>
+<select id="state" onchange="loadMarketDistricts()">
+<option value="">రాష్ట్రాన్ని ఎంచుకోండి</option>
+<option value="Andhra Pradesh">Andhra Pradesh</option>
+<option value="Telangana">Telangana</option>
+</select>
+
+<label>జిల్లా / District</label>
+<select id="district" onchange="showMarketRates()" disabled>
+<option value="">ముందుగా రాష్ట్రాన్ని ఎంచుకోండి</option>
+</select>
+
+<div class="info" id="marketStatus">
+రాష్ట్రాన్ని ఎంచుకుంటే జిల్లాల జాబితా కనిపిస్తుంది.
+</div>
+
+<div id="marketResults"></div>
+
+<button class="action" onclick="refreshMarketRates()">🔄 ధరలను మళ్లీ పొందండి</button>
+
+<div class="info">
+ధరలు ₹ / క్వింటాల్‌లో చూపబడతాయి. అందుబాటులో ఉన్న ప్రభుత్వ మార్కెట్ డేటా ఆధారంగా వివరాలు చూపబడతాయి. డేటా అప్‌డేట్ ఆలస్యం కావచ్చు.
+</div>
+<a href="https://agmarknet.gov.in/" target="_blank">
+<button class="action">AGMARKNET తెరవండి</button>
+</a>
+</div>
+</section>
 
 <section class="page" id="earthquake"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
 <h2>🌍 భూకంప సమాచారం</h2><div id="quakeInfo" class="info">సమాచారం లోడ్ అవుతోంది...</div>
@@ -331,6 +357,206 @@ function shareLocation(){
  const url='https://maps.google.com/?q='+currentPosition.lat+','+currentPosition.lon;
  if(navigator.share)navigator.share({title:'My Location',url});
  else prompt('లొకేషన్ లింక్',url);
+}
+
+/* MARKET RATES - DATA.GOV.IN API */
+
+const MARKET_API_KEY = "YOUR_NEW_API_KEY";
+const MARKET_RESOURCE = "9ef84268-d588-465a-a308-a864a43d0070";
+
+let marketRecords = [];
+let marketLoadedState = "";
+
+async function fetchMarketData(state, offset=0){
+ const url=new URL("https://api.data.gov.in/resource/"+MARKET_RESOURCE);
+ url.searchParams.set("api-key",MARKET_API_KEY);
+ url.searchParams.set("format","json");
+ url.searchParams.set("limit","1000");
+ url.searchParams.set("offset",String(offset));
+ url.searchParams.set("filters[state]",state);
+
+ const response=await fetch(url.toString());
+
+ if(!response.ok){
+  throw new Error("API Error "+response.status);
+ }
+
+ const json=await response.json();
+
+ if(json.error || json.status==="error"){
+  throw new Error(json.message||json.error||"API సమస్య");
+ }
+
+ return json;
+}
+
+async function loadMarketDistricts(){
+ const state=$("state").value;
+ const district=$("district");
+
+ marketRecords=[];
+ marketLoadedState=state;
+ $("marketResults").innerHTML="";
+ district.innerHTML='<option value="">జిల్లా ఎంచుకోండి</option>';
+ district.disabled=true;
+
+ if(!state){
+  $("marketStatus").textContent="ముందుగా రాష్ట్రాన్ని ఎంచుకోండి.";
+  return;
+ }
+
+ $("marketStatus").textContent=
+  state+" మార్కెట్ డేటా లోడ్ అవుతోంది. దయచేసి వేచి ఉండండి...";
+
+ try{
+  let offset=0;
+  let total=0;
+  let pages=0;
+
+  while(pages<10){
+   const json=await fetchMarketData(state,offset);
+   const records=json.records||[];
+
+   if(!records.length)break;
+
+   marketRecords.push(...records);
+   total=Number(json.total||0);
+   offset+=records.length;
+   pages++;
+
+   if(records.length<1000 || (total>0 && offset>=total))break;
+  }
+
+  if(!marketRecords.length){
+   $("marketStatus").textContent=
+    "ఈ రాష్ట్రానికి ప్రస్తుతం APIలో మార్కెట్ ధరల రికార్డులు లభించలేదు.";
+   return;
+  }
+
+  const districts=[
+   ...new Set(
+    marketRecords
+     .map(item=>(item.district||"").trim())
+     .filter(Boolean)
+   )
+  ].sort((a,b)=>a.localeCompare(b));
+
+  if(!districts.length){
+   $("marketStatus").textContent=
+    "API డేటాలో జిల్లాల పేర్లు లభించలేదు.";
+   return;
+  }
+
+  districts.forEach(name=>{
+   const option=document.createElement("option");
+   option.value=name;
+   option.textContent=name;
+   district.appendChild(option);
+  });
+
+  district.disabled=false;
+
+  $("marketStatus").textContent=
+   state+" రాష్ట్రంలో "+districts.length+
+   " జిల్లాలకు సంబంధించిన మార్కెట్ రికార్డులు అందుబాటులో ఉన్నాయి. జిల్లా ఎంచుకోండి.";
+
+ }catch(error){
+  $("marketStatus").textContent=
+   "మార్కెట్ డేటా పొందలేకపోయాం: "+error.message+
+   ". API Key, Internet లేదా API అనుమతులను తనిఖీ చేయండి.";
+ }
+}
+
+function showMarketRates(){
+ const district=$("district").value;
+ const container=$("marketResults");
+ container.innerHTML="";
+
+ if(!district)return;
+
+ const records=marketRecords
+  .filter(item=>(item.district||"").trim()===district)
+  .sort((a,b)=>
+   (b.arrival_date||"").localeCompare(a.arrival_date||"")
+  );
+
+ if(!records.length){
+  container.innerHTML=
+   '<div class="info">ఈ జిల్లాకు ధరల సమాచారం అందుబాటులో లేదు.</div>';
+  return;
+ }
+
+ $("marketStatus").textContent=
+  district+" జిల్లాలో "+records.length+" మార్కెట్ రికార్డులు లభించాయి.";
+
+ records.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="info";
+  card.style.margin="12px 0";
+  card.style.padding="13px";
+
+  const heading=document.createElement("h3");
+  heading.style.margin="0 0 8px";
+  heading.style.fontSize="16px";
+  heading.textContent="🌾 "+(item.commodity||"పంట పేరు లేదు");
+
+  const details=document.createElement("div");
+  details.style.lineHeight="1.9";
+  details.style.fontSize="13px";
+
+  const fields=[
+   ["మార్కెట్",item.market],
+   ["రకం",item.variety],
+   ["గ్రేడ్",item.grade],
+   ["తేదీ",item.arrival_date],
+   ["కనిష్ట ధర",item.min_price],
+   ["గరిష్ట ధర",item.max_price],
+   ["మోడల్ ధర",item.modal_price]
+  ];
+
+  fields.forEach(([label,value])=>{
+   const line=document.createElement("div");
+   const strong=document.createElement("strong");
+   strong.textContent=label+": ";
+   line.appendChild(strong);
+
+   line.appendChild(document.createTextNode(
+    value===undefined||value===null||value===""
+     ?"లభ్యం కాదు"
+     :value
+   ));
+
+   if(["కనిష్ట ధర","గరిష్ట ధర","మోడల్ ధర"].includes(label)){
+    line.appendChild(document.createTextNode(" ₹ / క్వింటాల్"));
+   }
+
+   details.appendChild(line);
+  });
+
+  card.appendChild(heading);
+  card.appendChild(details);
+  container.appendChild(card);
+ });
+}
+
+async function refreshMarketRates(){
+ if(!$("state").value){
+  alert("ముందుగా రాష్ట్రాన్ని ఎంచుకోండి.");
+  return;
+ }
+
+ const previousDistrict=$("district").value;
+ await loadMarketDistricts();
+
+ if(previousDistrict){
+  const exists=Array.from($("district").options)
+   .some(option=>option.value===previousDistrict);
+
+  if(exists){
+   $("district").value=previousDistrict;
+   showMarketRates();
+  }
+ }
 }
 
 /* GENERAL CAMERA */
