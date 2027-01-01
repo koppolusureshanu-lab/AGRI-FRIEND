@@ -41,7 +41,13 @@ video,img{width:100%;border-radius:12px;margin-top:10px;background:#111}
 #medicinePreview{max-height:320px;object-fit:contain;background:#102b24}
 .cameraBox{background:#102b24;padding:8px;border-radius:12px;margin:8px 0}
 .hidden{display:none}
-@media(max-width:370px){.tile{min-height:92px}.tile .emoji{font-size:23px}.tile b{font-size:10px}.contacts{gap:6px}.panel{padding:7px}}
+@media(max-width:370px){
+.tile{min-height:92px}
+.tile .emoji{font-size:23px}
+.tile b{font-size:10px}
+.contacts{gap:6px}
+.panel{padding:7px}
+}
 </style>
 </head>
 <body>
@@ -95,108 +101,160 @@ video,img{width:100%;border-radius:12px;margin-top:10px;background:#111}
 </div>
 </section>
 
-<section class="page" id="weather"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
-<h2>🌦️ వాతావరణ సమాచారం</h2><div class="info" id="weatherInfo">GPS అనుమతి ఇచ్చిన తర్వాత వాతావరణం కనిపిస్తుంది.</div>
+<section class="page" id="weather">
+<button class="back" onclick="goHome()">← Dashboard</button>
+<div class="pagebox">
+<h2>🌦️ వాతావరణ సమాచారం</h2>
+<div class="info" id="weatherInfo">GPS అనుమతి ఇచ్చిన తర్వాత వాతావరణం కనిపిస్తుంది.</div>
 <button class="action" onclick="getGPS()">నా ప్రస్తుత వాతావరణం తెలుసుకోండి</button>
-</div></section>
+</div>
+</section>
 
 <section class="page" id="market">
 <button class="back" onclick="goHome()">← Dashboard</button>
 <div class="pagebox">
 <h2>📈 మార్కెట్ ధరలు / Market Rates</h2>
+
 <label>రాష్ట్రం / State</label>
 <select id="state" onchange="loadMarketDistricts()">
 <option value="">రాష్ట్రాన్ని ఎంచుకోండి</option>
 <option value="Andhra Pradesh">Andhra Pradesh</option>
 <option value="Telangana">Telangana</option>
 </select>
+
 <label>జిల్లా / District</label>
 <select id="district" onchange="showMarketRates()" disabled>
 <option value="">ముందుగా రాష్ట్రాన్ని ఎంచుకోండి</option>
 </select>
-<div class="info" id="marketStatus">రాష్ట్రాన్ని ఎంచుకుంటే జిల్లాల జాబితా కనిపిస్తుంది.</div>
+
+<div class="info" id="marketStatus">
+రాష్ట్రాన్ని ఎంచుకుంటే జిల్లాల జాబితా కనిపిస్తుంది.
+</div>
+
 <div id="marketResults"></div>
+
 <button class="action" onclick="refreshMarketRates()">🔄 ధరలను మళ్లీ పొందండి</button>
-<div class="info">ధరలు ₹ / క్వింటాల్‌లో చూపబడతాయి. అందుబాటులో ఉన్న ప్రభుత్వ మార్కెట్ డేటా ఆధారంగా వివరాలు చూపబడతాయి. డేటా అప్‌డేట్ ఆలస్యం కావచ్చు.</div>
+
+<div class="info">
+ధరలు ₹ / క్వింటాల్‌లో చూపబడతాయి.
+AGMARKNET ప్రభుత్వ మార్కెట్ డేటా ఆధారంగా వివరాలు చూపబడతాయి.
+డేటా అందుబాటును బట్టి అప్‌డేట్ అవుతుంది.
+</div>
 </div>
 </section>
 
-<section class="page" id="earthquake"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
-<h2>🌍 భూకంప సమాచారం</h2><div id="quakeInfo" class="info">సమాచారం లోడ్ అవుతోంది...</div>
+<section class="page" id="earthquake">
+<button class="back" onclick="goHome()">← Dashboard</button>
+<div class="pagebox">
+<h2>🌍 భూకంప సమాచారం</h2>
+<div id="quakeInfo" class="info">సమాచారం లోడ్ అవుతోంది...</div>
 <button class="action" onclick="loadQuake()">మళ్లీ చూడండి</button>
-</div></section>
+</div>
+</section>
 
-<section class="page" id="snake"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
-<h2>🐍 పాము హెచ్చరిక</h2><p>పామును తాకవద్దు. దగ్గరకు వెళ్లవద్దు. సురక్షిత దూరంలో ఉండండి.</p>
+<section class="page" id="snake">
+<button class="back" onclick="goHome()">← Dashboard</button>
+<div class="pagebox">
+<h2>🐍 పాము హెచ్చరిక</h2>
+<p>పామును తాకవద్దు. దగ్గరకు వెళ్లవద్దు. సురక్షిత దూరంలో ఉండండి.</p>
 <button class="action" onclick="startGeneralCamera()">📷 కెమెరా తెరవండి</button>
 <div class="info">కెమెరా పామును స్వయంగా గుర్తించదు. ఇది మీ పరిశీలన కోసం మాత్రమే.</div>
 <video id="camera" autoplay playsinline></video>
-</div></section>
+</div>
+</section>
 
-<section class="page" id="electric"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
-<h2>⚡ విద్యుత్ ప్రమాదం</h2><p>తెగిన తీగలు, పడిపోయిన విద్యుత్ వైర్లను తాకవద్దు. దూరంగా ఉండండి.</p>
+<section class="page" id="electric">
+<button class="back" onclick="goHome()">← Dashboard</button>
+<div class="pagebox">
+<h2>⚡ విద్యుత్ ప్రమాదం</h2>
+<p>తెగిన తీగలు, పడిపోయిన విద్యుత్ వైర్లను తాకవద్దు. దూరంగా ఉండండి.</p>
 <button class="action" onclick="startGeneralCamera()">📷 కెమెరా తెరవండి</button>
-</div></section>
+</div>
+</section>
 
-<section class="page" id="pesticide"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
+<section class="page" id="pesticide">
+<button class="back" onclick="goHome()">← Dashboard</button>
+<div class="pagebox">
 <h2>☠️ పురుగుల మందు ప్రమాదం</h2>
 <p>విషప్రయోగం అనుమానం ఉంటే వెంటనే వైద్య సహాయం పొందండి. వాంతి చేయించవద్దు.</p>
 <button class="action" onclick="sendAlert('PESTICIDE EMERGENCY')">కుటుంబానికి SMS సిద్ధం చేయండి</button>
 <div class="info">సాధారణ ఫోన్ మందు వాసనను గుర్తించలేదు. ప్రత్యేక సెన్సార్ అవసరం.</div>
-</div></section>
+</div>
+</section>
 
-<section class="page" id="sos"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
+<section class="page" id="sos">
+<button class="back" onclick="goHome()">← Dashboard</button>
+<div class="pagebox">
 <h2>🆘 అత్యవసర SOS</h2>
 <p>మీరు సేవ్ చేసిన రైతు ఫోన్ నంబర్‌కు లొకేషన్‌తో SMS సిద్ధం అవుతుంది.</p>
 <button class="action" onclick="sendAlert('FARMER SOS')">SOS SMS సిద్ధం చేయండి</button>
-</div></section>
+</div>
+</section>
 
-<section class="page" id="location"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
-<h2>📍 లైవ్ లొకేషన్</h2><div class="info" id="locationInfo">GPS వివరాలు ఇక్కడ కనిపిస్తాయి.</div>
+<section class="page" id="location">
+<button class="back" onclick="goHome()">← Dashboard</button>
+<div class="pagebox">
+<h2>📍 లైవ్ లొకేషన్</h2>
+<div class="info" id="locationInfo">GPS వివరాలు ఇక్కడ కనిపిస్తాయి.</div>
 <button class="action" onclick="getGPS()">నా లొకేషన్ తెలుసుకోండి</button>
 <button class="action" onclick="shareLocation()">లొకేషన్ షేర్ చేయండి</button>
-</div></section>
+</div>
+</section>
 
-<section class="page" id="family"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
+<section class="page" id="family">
+<button class="back" onclick="goHome()">← Dashboard</button>
+<div class="pagebox">
 <h2>👨‍👩‍👧 కుటుంబం & రైతులు</h2>
 <p>Dashboardలోని కుటుంబ సభ్యుల బాక్స్‌లో పేర్లు, ఫోన్ నంబర్లు జోడించండి.</p>
 <div id="familyPageList" class="info"></div>
 <button class="action" onclick="sendAlert('FAMILY EMERGENCY')">కుటుంబానికి SMS సిద్ధం చేయండి</button>
-</div></section>
+</div>
+</section>
 
 <section class="page" id="medicine">
 <button class="back" onclick="stopMedicineCamera();goHome()">← Dashboard</button>
 <div class="pagebox">
 <h2>💊 మందు స్కానర్ / Medicine Scanner</h2>
 <p>పురుగుల మందు లేదా పశువుల టాబ్లెట్ ఫోటో తీసి వివరాలు చదవండి.</p>
+
 <label>మందు రకం ఎంచుకోండి</label>
 <select id="medicineType">
 <option value="పంటకు సంబంధించిన పురుగుల మందు">🌱 పంట / పురుగుల మందు</option>
 <option value="పశువులకు సంబంధించిన మందు లేదా టాబ్లెట్">🐄 పశువుల మందు / టాబ్లెట్</option>
 <option value="తెలియని మందు">❓ తెలియదు</option>
 </select>
+
 <button class="action" onclick="startMedicineCamera()">📷 LIVE CAMERA OPEN</button>
+
 <div class="cameraBox">
 <video id="medicineCamera" autoplay playsinline class="hidden"></video>
 <canvas id="medicineCanvas" class="hidden"></canvas>
 <button class="action" id="captureBtn" onclick="captureMedicinePhoto()" disabled>📸 ఫోటో తీయండి</button>
 <button class="action" onclick="stopMedicineCamera()">⏹ కెమెరా ఆపండి</button>
 </div>
+
 <div class="info">కెమెరా అనుమతి అడిగినప్పుడు Allow / అనుమతించండి నొక్కండి. వెనుక కెమెరా తెరుచుకుంటుంది.</div>
+
 <h3>🖼️ గ్యాలరీ నుంచి ఫోటో ఎంచుకోండి</h3>
 <input type="file" id="medicinePhoto" accept="image/*">
 <img id="medicinePreview" class="hidden" alt="Medicine photo preview">
+
 <button class="action" onclick="scanMedicine()">🔍 ఫోటో / లేబుల్ స్కాన్ చేయండి</button>
 <button class="action" onclick="scanMedicineQR()">▦ QR / BARCODE SCAN</button>
+
 <div id="scanStatus" class="info">ఫోటో తీసిన తర్వాత లేదా ఎంచుకున్న తర్వాత స్కాన్ చేయండి.</div>
+
 <h3>📋 మందు వివరాలు</h3>
 <div id="medicineResult" class="info">స్కాన్ చేసిన సమాచారం ఇక్కడ కనిపిస్తుంది.</div>
 <button class="action" onclick="speakMedicine()">🔊 తెలుగులో వినండి</button>
+
 <div class="info">⚠️ ఫోటో లేదా QR ఆధారంగా మందు పేరు/లేబుల్‌లోని సమాచారం మాత్రమే చదవగలం. మందు సరైనదా, మోతాదు ఎంత, పంటకు లేదా పశువుకు వాడవచ్చా అనే విషయాలను వ్యవసాయ అధికారి లేదా పశువైద్యుడితో నిర్ధారించుకోండి. OCR తప్పులు చేయవచ్చు.</div>
 </div>
 </section>
 
-<section class="page" id="land"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
+<section class="page" id="land">
+<button class="back" onclick="goHome()">← Dashboard</button>
+<div class="pagebox">
 <h2>📐 పొలం కొలతలు</h2>
 <p>పొలం చుట్టూ నడిచి ప్రతి మూల దగ్గర GPS పాయింట్ జోడించండి.</p>
 <button class="action" onclick="addLandPoint()">+ ప్రస్తుత మూల జోడించండి</button>
@@ -204,32 +262,55 @@ video,img{width:100%;border-radius:12px;margin-top:10px;background:#111}
 <button class="action" onclick="calculateLand()">విస్తీర్ణం లెక్కించండి</button>
 <div id="landResult" class="info">విస్తీర్ణం ఇక్కడ కనిపిస్తుంది.</div>
 <p>GPS కొలత సుమారుగా మాత్రమే ఉంటుంది; అధికారిక భూ సర్వేకు ప్రత్యామ్నాయం కాదు.</p>
-</div></section>
+</div>
+</section>
 
-<section class="page" id="health"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
+<section class="page" id="health">
+<button class="back" onclick="goHome()">← Dashboard</button>
+<div class="pagebox">
 <h2>❤️ రైతు ఆరోగ్యం</h2>
 <p>అత్యవసర సమయంలో కుటుంబ సభ్యులకు SMS సిద్ధం చేయండి.</p>
 <button class="action" onclick="sendAlert('HEALTH SOS')">Health SOS</button>
 <div class="info">ఈ యాప్ వైద్య పరికరం కాదు. ఆరోగ్య సమస్యలకు వైద్యుడిని సంప్రదించండి.</div>
-</div></section>
+</div>
+</section>
 
-<section class="page" id="cameraPage"><button class="back" onclick="stopGeneralCamera();goHome()">← Dashboard</button><div class="pagebox">
+<section class="page" id="cameraPage">
+<button class="back" onclick="stopGeneralCamera();goHome()">← Dashboard</button>
+<div class="pagebox">
 <h2>📷 కెమెరా</h2>
 <button class="action" onclick="startGeneralCamera()">కెమెరా ప్రారంభించండి</button>
 <video id="cameraPageVideo" autoplay playsinline></video>
 <button class="action" onclick="stopGeneralCamera()">కెమెరా ఆపండి</button>
-</div></section>
+</div>
+</section>
 
-<section class="page" id="safety"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
+<section class="page" id="safety">
+<button class="back" onclick="goHome()">← Dashboard</button>
+<div class="pagebox">
 <h2>🛡️ భద్రతా సూచనలు</h2>
-<ul><li>పాములను తాకవద్దు.</li><li>విద్యుత్ తీగలకు దూరంగా ఉండండి.</li><li>పిడుగుల సమయంలో చెట్ల కింద నిలబడవద్దు.</li><li>పురుగుల మందులు వాడేటప్పుడు రక్షణ పరికరాలు ధరించండి.</li><li>అత్యవసర సమయంలో కుటుంబ సభ్యులకు తెలియజేయండి.</li></ul>
-</div></section>
+<ul>
+<li>పాములను తాకవద్దు.</li>
+<li>విద్యుత్ తీగలకు దూరంగా ఉండండి.</li>
+<li>పిడుగుల సమయంలో చెట్ల కింద నిలబడవద్దు.</li>
+<li>పురుగుల మందులు వాడేటప్పుడు రక్షణ పరికరాలు ధరించండి.</li>
+<li>అత్యవసర సమయంలో కుటుంబ సభ్యులకు తెలియజేయండి.</li>
+</ul>
+</div>
+</section>
 
-<section class="page" id="settings"><button class="back" onclick="goHome()">← Dashboard</button><div class="pagebox">
+<section class="page" id="settings">
+<button class="back" onclick="goHome()">← Dashboard</button>
+<div class="pagebox">
 <h2>⚙️ Settings</h2>
-<label>భాష / Language</label><select id="language" onchange="changeLanguage()"><option value="te">తెలుగు</option><option value="en">English</option></select>
+<label>భాష / Language</label>
+<select id="language" onchange="changeLanguage()">
+<option value="te">తెలుగు</option>
+<option value="en">English</option>
+</select>
 <button class="action" onclick="goHome()">Dashboard</button>
-</div></section>
+</div>
+</section>
 
 <footer>
 Developed and created by<br>
@@ -240,6 +321,7 @@ Developed and created by<br>
 <script>
 let currentPosition=null,landPoints=[],cameraStream=null,medicineStream=null,generalStream=null;
 let selectedMedicineImage=null,medicineText='';
+
 const $=id=>document.getElementById(id);
 
 function openPage(id){
@@ -249,12 +331,14 @@ function openPage(id){
  history.pushState({page:id},'','#'+id);
  window.scrollTo(0,0);
 }
+
 function goHome(){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  $('dashboard').style.display='block';
  history.pushState({page:'dashboard'},'','#dashboard');
  window.scrollTo(0,0);
 }
+
 window.addEventListener('popstate',()=>{
  const id=location.hash.replace('#','');
  if(id && $(id) && $(id).classList.contains('page'))openPageFromBack(id);
@@ -263,6 +347,7 @@ window.addEventListener('popstate',()=>{
   $('dashboard').style.display='block';
  }
 });
+
 function openPageFromBack(id){
  $('dashboard').style.display='none';
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -274,208 +359,314 @@ function updateClock(){
  $('date').textContent='📅 '+d.toLocaleDateString('te-IN');
  $('time').textContent='🕒 '+d.toLocaleTimeString('te-IN');
 }
-updateClock();setInterval(updateClock,1000);
+updateClock();
+setInterval(updateClock,1000);
 
 function getGPS(){
- if(!navigator.geolocation){alert('ఈ ఫోన్‌లో GPS అందుబాటులో లేదు');return;}
+ if(!navigator.geolocation){
+  alert('ఈ ఫోన్‌లో GPS అందుబాటులో లేదు');
+  return;
+ }
+
  $('village').textContent='📍 ప్రదేశం తెలుసుకుంటోంది...';
+
  navigator.geolocation.getCurrentPosition(async p=>{
- currentPosition={lat:p.coords.latitude,lon:p.coords.longitude};
- $('locationInfo').textContent=currentPosition.lat.toFixed(5)+', '+currentPosition.lon.toFixed(5);
- try{
- const url='https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+currentPosition.lat+'&lon='+currentPosition.lon;
- const r=await fetch(url),j=await r.json(),a=j.address||{};
- const place=a.village||a.hamlet||a.town||a.city||a.suburb||a.county||'మీ ప్రదేశం';
- $('village').textContent='📍 '+place;
- }catch(e){$('village').textContent='📍 GPS Location';}
- try{
- const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+currentPosition.lat+'&longitude='+currentPosition.lon+'&current=temperature_2m&timezone=auto');
- const j=await r.json();
- $('temp').textContent='🌡️ '+(j.current?.temperature_2m??'--')+'°C';
- $('weatherInfo').textContent='ప్రస్తుత ఉష్ణోగ్రత: '+$('temp').textContent;
- }catch(e){}
- },e=>{$('village').textContent='📍 GPS అనుమతి ఇవ్వండి';},{enableHighAccuracy:true,timeout:20000});
+  currentPosition={lat:p.coords.latitude,lon:p.coords.longitude};
+
+  $('locationInfo').textContent=
+   currentPosition.lat.toFixed(5)+', '+currentPosition.lon.toFixed(5);
+
+  try{
+   const url='https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+currentPosition.lat+'&lon='+currentPosition.lon;
+   const r=await fetch(url);
+   const j=await r.json();
+   const a=j.address||{};
+   const place=a.village||a.hamlet||a.town||a.city||a.suburb||a.county||'మీ ప్రదేశం';
+   $('village').textContent='📍 '+place;
+  }catch(e){
+   $('village').textContent='📍 GPS Location';
+  }
+
+  try{
+   const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+currentPosition.lat+'&longitude='+currentPosition.lon+'&current=temperature_2m&timezone=auto');
+   const j=await r.json();
+   $('temp').textContent='🌡️ '+(j.current?.temperature_2m??'--')+'°C';
+   $('weatherInfo').textContent='ప్రస్తుత ఉష్ణోగ్రత: '+$('temp').textContent;
+  }catch(e){}
+
+ },e=>{
+  $('village').textContent='📍 GPS అనుమతి ఇవ్వండి';
+ },{enableHighAccuracy:true,timeout:20000});
 }
 getGPS();
 
 function saveFarmer(){
- localStorage.setItem('agriFarmer',JSON.stringify({name:$('farmerName').value,phone:$('farmerPhone').value}));
+ localStorage.setItem('agriFarmer',JSON.stringify({
+  name:$('farmerName').value,
+  phone:$('farmerPhone').value
+ }));
  alert('రైతు వివరాలు సేవ్ అయ్యాయి');
 }
+
 try{
  const f=JSON.parse(localStorage.getItem('agriFarmer')||'{}');
- $('farmerName').value=f.name||'';$('farmerPhone').value=f.phone||'';
+ $('farmerName').value=f.name||'';
+ $('farmerPhone').value=f.phone||'';
 }catch(e){}
 
 let members=JSON.parse(localStorage.getItem('agriMembers')||'[]');
+
 function renderMembers(){
- $('familyList').innerHTML=members.map((m,i)=>'<div>'+m.name+' · '+m.phone+' <button onclick="deleteMember('+i+')" style="padding:3px">X</button></div>').join('');
- $('familyPageList').innerHTML=members.map(m=>m.name+' · '+m.phone).join('<br>')||'ఇంకా సభ్యులు లేరు';
+ $('familyList').innerHTML=members.map((m,i)=>
+  '<div>'+m.name+' · '+m.phone+
+  ' <button onclick="deleteMember('+i+')" style="padding:3px">X</button></div>'
+ ).join('');
+
+ $('familyPageList').innerHTML=
+  members.map(m=>m.name+' · '+m.phone).join('<br>')||
+  'ఇంకా సభ్యులు లేరు';
 }
+
 function addMember(){
- const name=$('memberName').value.trim(),phone=$('memberPhone').value.trim();
- if(!name||phone.length<10){alert('పేరు, సరైన ఫోన్ నంబర్ నమోదు చేయండి');return;}
- members.push({name,phone});localStorage.setItem('agriMembers',JSON.stringify(members));
- $('memberName').value='';$('memberPhone').value='';renderMembers();
+ const name=$('memberName').value.trim();
+ const phone=$('memberPhone').value.trim();
+
+ if(!name||phone.length<10){
+  alert('పేరు, సరైన ఫోన్ నంబర్ నమోదు చేయండి');
+  return;
+ }
+
+ members.push({name,phone});
+ localStorage.setItem('agriMembers',JSON.stringify(members));
+ $('memberName').value='';
+ $('memberPhone').value='';
+ renderMembers();
 }
-function deleteMember(i){members.splice(i,1);localStorage.setItem('agriMembers',JSON.stringify(members));renderMembers();}
+
+function deleteMember(i){
+ members.splice(i,1);
+ localStorage.setItem('agriMembers',JSON.stringify(members));
+ renderMembers();
+}
 renderMembers();
 
 function sendAlert(kind){
  let phone=$('farmerPhone').value.trim();
- if(!phone){alert('ముందుగా రైతు ఫోన్ నంబర్ నమోదు చేయండి');return;}
- let loc=currentPosition?' https://maps.google.com/?q='+currentPosition.lat+','+currentPosition.lon:'';
+
+ if(!phone){
+  alert('ముందుగా రైతు ఫోన్ నంబర్ నమోదు చేయండి');
+  return;
+ }
+
+ let loc=currentPosition?
+  ' https://maps.google.com/?q='+currentPosition.lat+','+currentPosition.lon:'';
+
  let body=kind+' - AGRI FRIEND emergency. Please contact me.'+loc;
  location.href='sms:'+encodeURIComponent(phone)+'?body='+encodeURIComponent(body);
 }
+
 function shareLocation(){
- if(!currentPosition){getGPS();return;}
+ if(!currentPosition){
+  getGPS();
+  return;
+ }
+
  const url='https://maps.google.com/?q='+currentPosition.lat+','+currentPosition.lon;
+
  if(navigator.share)navigator.share({title:'My Location',url});
  else prompt('లొకేషన్ లింక్',url);
 }
 
-/* MARKET RATES - DATA.GOV.IN API */
-const MARKET_API_KEY = "YOUR_NEW_API_KEY";
-const MARKET_RESOURCE = "9ef84268-d588-465a-a308-a864a43d0070";
 
-let marketRecords = [];
-let marketLoadedState = "";
+/* ==========================================
+   MARKET RATES
+   API KEY NOT REQUIRED
+   DATA SOURCE: AGMARKNET / DATA.GOV.IN
+========================================== */
 
-async function fetchMarketData(state, offset=0){
- const url=new URL("https://api.data.gov.in/resource/"+MARKET_RESOURCE);
- url.searchParams.set("api-key",MARKET_API_KEY);
- url.searchParams.set("format","json");
+const MARKET_API_URL="https://api.dharun.dev/v1/mandi";
+
+let marketRecords=[];
+let marketLoadedState="";
+
+async function fetchMarketData(state){
+
+ const url=new URL(MARKET_API_URL);
+
+ url.searchParams.set("state",state);
  url.searchParams.set("limit","1000");
- url.searchParams.set("offset",String(offset));
-
- // Correct state filter field:
- url.searchParams.set("filters[state.keyword]",state);
 
  const response=await fetch(url.toString());
+
  const json=await response.json();
 
- if(!response.ok || json.error || json.status==="error"){
-  throw new Error(json.message||json.error||"API Error "+response.status);
+ if(!response.ok){
+  throw new Error(
+   json.error?.message||"API Error "+response.status
+  );
  }
- return json;
+
+ if(!Array.isArray(json.data)){
+  throw new Error("సరైన మార్కెట్ డేటా రాలేదు.");
+ }
+
+ return json.data;
 }
 
+
 async function loadMarketDistricts(){
+
  const state=$("state").value;
  const district=$("district");
 
  marketRecords=[];
  marketLoadedState=state;
+
  $("marketResults").innerHTML="";
- district.innerHTML='<option value="">జిల్లా ఎంచుకోండి</option>';
+
+ district.innerHTML=
+  '<option value="">జిల్లా ఎంచుకోండి</option>';
+
  district.disabled=true;
 
  if(!state){
-  $("marketStatus").textContent="ముందుగా రాష్ట్రాన్ని ఎంచుకోండి.";
+  $("marketStatus").textContent=
+   "ముందుగా రాష్ట్రాన్ని ఎంచుకోండి.";
   return;
  }
 
- if(MARKET_API_KEY==="YOUR_NEW_API_KEY" || !MARKET_API_KEY.trim()){
-  $("marketStatus").textContent="Settingsలో మీ Data.gov.in API key నమోదు చేయండి.";
-  return;
- }
-
- $("marketStatus").textContent=state+" మార్కెట్ డేటా లోడ్ అవుతోంది. దయచేసి వేచి ఉండండి...";
+ $("marketStatus").textContent=
+  state+" మార్కెట్ ధరలు లోడ్ అవుతున్నాయి. దయచేసి వేచి ఉండండి...";
 
  try{
-  let offset=0,total=0,pages=0;
 
-  while(pages<30){
-   const json=await fetchMarketData(state,offset);
-   const records=json.records||[];
-   if(!records.length)break;
-
-   marketRecords.push(...records);
-   total=Number(json.total||0);
-   offset+=records.length;
-   pages++;
-
-   if(records.length<1000 || (total>0 && offset>=total))break;
-  }
+  marketRecords=await fetchMarketData(state);
 
   if(!marketRecords.length){
-   $("marketStatus").textContent="ఈ రాష్ట్రానికి ప్రస్తుతం APIలో మార్కెట్ ధరల రికార్డులు లభించలేదు.";
+   $("marketStatus").textContent=
+    "ప్రస్తుతం ఈ రాష్ట్రానికి మార్కెట్ ధరల సమాచారం అందుబాటులో లేదు.";
    return;
   }
 
   const districts=[
    ...new Set(
     marketRecords
-     .filter(item=>(item.state||"").trim().toLowerCase()===state.toLowerCase())
      .map(item=>(item.district||"").trim())
      .filter(Boolean)
    )
   ].sort((a,b)=>a.localeCompare(b));
 
   if(!districts.length){
-   $("marketStatus").textContent="API డేటాలో జిల్లాల పేర్లు లభించలేదు.";
+   $("marketStatus").textContent=
+    "డేటాలో జిల్లాల పేర్లు లభించలేదు.";
    return;
   }
 
   districts.forEach(name=>{
+
    const option=document.createElement("option");
+
    option.value=name;
    option.textContent=name;
+
    district.appendChild(option);
+
   });
 
   district.disabled=false;
-  $("marketStatus").textContent=state+" రాష్ట్రంలో "+districts.length+" జిల్లాలు లభించాయి. జిల్లా ఎంచుకోండి.";
+
+  $("marketStatus").textContent=
+   state+" రాష్ట్రంలో "+districts.length+
+   " జిల్లాలకు సంబంధించిన మార్కెట్ రికార్డులు లభించాయి. జిల్లా ఎంచుకోండి.";
 
  }catch(error){
-  $("marketStatus").textContent="మార్కెట్ డేటా పొందలేకపోయాం: "+error.message;
+
+  $("marketStatus").textContent=
+   "మార్కెట్ డేటా పొందలేకపోయాం: "+error.message+
+   "\nInternet కనెక్షన్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.";
+
  }
+
 }
+
 
 function parseMarketDate(value){
+
  if(!value)return 0;
- const parts=value.split("/");
+
+ const parts=String(value).split("/");
+
  if(parts.length===3){
-  return new Date(Number(parts[2]),Number(parts[1])-1,Number(parts[0])).getTime();
+
+  return new Date(
+   Number(parts[2]),
+   Number(parts[1])-1,
+   Number(parts[0])
+  ).getTime();
+
  }
+
  const time=Date.parse(value);
+
  return Number.isNaN(time)?0:time;
+
 }
 
+
 function showMarketRates(){
+
  const district=$("district").value;
  const state=$("state").value;
+
  const container=$("marketResults");
+
  container.innerHTML="";
+
  if(!district)return;
 
  const records=marketRecords
   .filter(item=>
-   (item.state||"").trim().toLowerCase()===state.toLowerCase() &&
-   (item.district||"").trim()===district
+   (item.state||"").trim().toLowerCase()===
+    state.toLowerCase() &&
+   (item.district||"").trim().toLowerCase()===
+    district.toLowerCase()
   )
-  .sort((a,b)=>parseMarketDate(b.arrival_date)-parseMarketDate(a.arrival_date));
+  .sort((a,b)=>
+   parseMarketDate(b.arrival_date||b.date)-
+   parseMarketDate(a.arrival_date||a.date)
+  );
 
  if(!records.length){
-  container.innerHTML='<div class="info">ఈ జిల్లాకు ధరల సమాచారం అందుబాటులో లేదు.</div>';
+
+  container.innerHTML=
+   '<div class="info">ఈ జిల్లాకు ధరల సమాచారం అందుబాటులో లేదు.</div>';
+
   return;
+
  }
 
- $("marketStatus").textContent=district+" జిల్లాలో "+records.length+" మార్కెట్ రికార్డులు లభించాయి.";
+ $("marketStatus").textContent=
+  district+" జిల్లాలో "+records.length+
+  " మార్కెట్ ధరల రికార్డులు లభించాయి.";
 
  records.forEach(item=>{
+
   const card=document.createElement("div");
+
   card.className="info";
   card.style.margin="12px 0";
   card.style.padding="13px";
 
   const heading=document.createElement("h3");
+
   heading.style.margin="0 0 8px";
   heading.style.fontSize="16px";
-  heading.textContent="🌾 "+(item.commodity||"పంట పేరు లేదు");
+
+  heading.textContent=
+   "🌾 "+(item.commodity||"పంట పేరు లేదు");
 
   const details=document.createElement("div");
+
   details.style.lineHeight="1.9";
   details.style.fontSize="13px";
 
@@ -483,241 +674,564 @@ function showMarketRates(){
    ["మార్కెట్",item.market],
    ["రకం",item.variety],
    ["గ్రేడ్",item.grade],
-   ["తేదీ",item.arrival_date],
+   ["తేదీ",item.arrival_date||item.date],
    ["కనిష్ఠ ధర",item.min_price],
    ["గరిష్ఠ ధర",item.max_price],
    ["మోడల్ ధర",item.modal_price]
   ];
 
   fields.forEach(([label,value])=>{
+
    const line=document.createElement("div");
+
    const strong=document.createElement("strong");
+
    strong.textContent=label+": ";
+
    line.appendChild(strong);
+
    line.appendChild(document.createTextNode(
-    value===undefined||value===null||value===""?"లభ్యం కాదు":value
+    value===undefined||value===null||value===""
+     ?"లభ్యం కాదు"
+     :value
    ));
-   if(["కనిష్ఠ ధర","గరిష్ఠ ధర","మోడల్ ధర"].includes(label)){
-    line.appendChild(document.createTextNode(" ₹ / క్వింటాల్"));
+
+   if([
+    "కనిష్ఠ ధర",
+    "గరిష్ఠ ధర",
+    "మోడల్ ధర"
+   ].includes(label)){
+
+    line.appendChild(
+     document.createTextNode(" ₹ / క్వింటాల్")
+    );
+
    }
+
    details.appendChild(line);
+
   });
 
   card.appendChild(heading);
   card.appendChild(details);
+
   container.appendChild(card);
+
  });
+
 }
 
+
 async function refreshMarketRates(){
+
  if(!$("state").value){
+
   alert("ముందుగా రాష్ట్రాన్ని ఎంచుకోండి.");
   return;
+
  }
+
  const previousDistrict=$("district").value;
+
  await loadMarketDistricts();
 
  if(previousDistrict){
-  const exists=Array.from($("district").options).some(option=>option.value===previousDistrict);
+
+  const exists=Array.from($("district").options)
+   .some(option=>option.value===previousDistrict);
+
   if(exists){
+
    $("district").value=previousDistrict;
    showMarketRates();
+
   }
+
  }
+
 }
+
 
 /* GENERAL CAMERA */
+
 async function startGeneralCamera(){
+
  try{
- generalStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
- const v=$('cameraPage').classList.contains('active')?$ ('cameraPageVideo'):$('camera');
- v.srcObject=generalStream;
- }catch(e){alert('కెమెరా అనుమతి ఇవ్వండి: '+e.message);}
-}
-function stopGeneralCamera(){
- if(generalStream)generalStream.getTracks().forEach(t=>t.stop());
- generalStream=null;
- if($('cameraPageVideo'))$('cameraPageVideo').srcObject=null;
- if($('camera'))$('camera').srcObject=null;
+
+  generalStream=await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:'environment'},
+   audio:false
+  });
+
+  const v=$('cameraPage').classList.contains('active')
+   ?$('cameraPageVideo')
+   :$('camera');
+
+  v.srcObject=generalStream;
+
+ }catch(e){
+
+  alert('కెమెరా అనుమతి ఇవ్వండి: '+e.message);
+
+ }
+
 }
 
-/* MEDICINE CAMERA */
-async function startMedicineCamera(){
- try{
- stopMedicineCamera();
- medicineStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
- const v=$('medicineCamera');
- v.srcObject=medicineStream;
- v.classList.remove('hidden');
- $('captureBtn').disabled=false;
- $('scanStatus').textContent='కెమెరా ప్రారంభమైంది. మందు లేబుల్‌ను స్పష్టంగా చూపించి ఫోటో తీయండి.';
- await v.play();
- }catch(e){
- $('scanStatus').textContent='కెమెరా తెరవలేకపోయాం. Browserలో Camera permission Allow చేయండి. '+e.message;
+function stopGeneralCamera(){
+
+ if(generalStream){
+  generalStream.getTracks().forEach(t=>t.stop());
  }
+
+ generalStream=null;
+
+ if($('cameraPageVideo'))$('cameraPageVideo').srcObject=null;
+ if($('camera'))$('camera').srcObject=null;
+
 }
+
+
+/* MEDICINE CAMERA */
+
+async function startMedicineCamera(){
+
+ try{
+
+  stopMedicineCamera();
+
+  medicineStream=await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:{ideal:'environment'}},
+   audio:false
+  });
+
+  const v=$('medicineCamera');
+
+  v.srcObject=medicineStream;
+
+  v.classList.remove('hidden');
+
+  $('captureBtn').disabled=false;
+
+  $('scanStatus').textContent=
+   'కెమెరా ప్రారంభమైంది. మందు లేబుల్‌ను స్పష్టంగా చూపించి ఫోటో తీయండి.';
+
+  await v.play();
+
+ }catch(e){
+
+  $('scanStatus').textContent=
+   'కెమెరా తెరవలేకపోయాం. Browserలో Camera permission Allow చేయండి. '+e.message;
+
+ }
+
+}
+
 function stopMedicineCamera(){
- if(medicineStream)medicineStream.getTracks().forEach(t=>t.stop());
+
+ if(medicineStream){
+  medicineStream.getTracks().forEach(t=>t.stop());
+ }
+
  medicineStream=null;
+
  $('medicineCamera').srcObject=null;
  $('medicineCamera').classList.add('hidden');
  $('captureBtn').disabled=true;
+
 }
+
 function showMedicineImage(file){
+
  if(!file||!file.type.startsWith('image/')){
   alert('దయచేసి ఫోటో ఫైల్ ఎంచుకోండి');
   return;
  }
+
  selectedMedicineImage=file;
+
  const url=URL.createObjectURL(file);
+
  $('medicinePreview').src=url;
  $('medicinePreview').classList.remove('hidden');
- $('scanStatus').textContent='ఫోటో సిద్ధంగా ఉంది. ఇప్పుడు స్కాన్ నొక్కండి.';
-}
-$('medicinePhoto').addEventListener('change',e=>{
- const file=e.target.files&&e.target.files[0];
- if(file)showMedicineImage(file);
-});
-function captureMedicinePhoto(){
- const v=$('medicineCamera'),c=$('medicineCanvas');
- if(!medicineStream||!v.videoWidth){alert('ముందుగా కెమెరా ప్రారంభించండి');return;}
- c.width=v.videoWidth;c.height=v.videoHeight;
- c.getContext('2d').drawImage(v,0,0,c.width,c.height);
- c.toBlob(blob=>{
-  if(!blob){alert('ఫోటో తీయలేకపోయాం');return;}
-  const file=new File([blob],'medicine-photo.jpg',{type:'image/jpeg'});
-  showMedicineImage(file);
-  stopMedicineCamera();
- },'image/jpeg',0.92);
+
+ $('scanStatus').textContent=
+  'ఫోటో సిద్ధంగా ఉంది. ఇప్పుడు స్కాన్ నొక్కండి.';
+
 }
 
+$('medicinePhoto').addEventListener('change',e=>{
+
+ const file=e.target.files&&e.target.files[0];
+
+ if(file)showMedicineImage(file);
+
+});
+
+function captureMedicinePhoto(){
+
+ const v=$('medicineCamera');
+ const c=$('medicineCanvas');
+
+ if(!medicineStream||!v.videoWidth){
+  alert('ముందుగా కెమెరా ప్రారంభించండి');
+  return;
+ }
+
+ c.width=v.videoWidth;
+ c.height=v.videoHeight;
+
+ c.getContext('2d').drawImage(
+  v,0,0,c.width,c.height
+ );
+
+ c.toBlob(blob=>{
+
+  if(!blob){
+   alert('ఫోటో తీయలేకపోయాం');
+   return;
+  }
+
+  const file=new File(
+   [blob],
+   'medicine-photo.jpg',
+   {type:'image/jpeg'}
+  );
+
+  showMedicineImage(file);
+
+  stopMedicineCamera();
+
+ },'image/jpeg',0.92);
+
+}
+
+
 /* READ MEDICINE LABEL WITH OCR */
+
 async function scanMedicine(){
+
  if(!selectedMedicineImage){
   alert('ముందుగా కెమెరాతో ఫోటో తీయండి లేదా గ్యాలరీ నుంచి ఫోటో ఎంచుకోండి');
   return;
  }
- $('scanStatus').textContent='ఫోటోలోని అక్షరాలను చదువుతోంది. దయచేసి వేచి ఉండండి...';
+
+ $('scanStatus').textContent=
+  'ఫోటోలోని అక్షరాలను చదువుతోంది. దయచేసి వేచి ఉండండి...';
+
  $('medicineResult').textContent='స్కాన్ జరుగుతోంది...';
+
  try{
+
   if(!window.Tesseract){
+
    await new Promise((resolve,reject)=>{
+
     const s=document.createElement('script');
+
     s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+
     s.onload=resolve;
-    s.onerror=()=>reject(new Error('OCR library load కాలేదు. Internet connection చూడండి.'));
+
+    s.onerror=()=>reject(
+     new Error('OCR library load కాలేదు. Internet connection చూడండి.')
+    );
+
     document.head.appendChild(s);
+
    });
+
   }
-  const result=await Tesseract.recognize(selectedMedicineImage,'eng',{
-   logger:m=>{
-    if(m.status)$('scanStatus').textContent='చదువుతోంది: '+m.status+' '+Math.round((m.progress||0)*100)+'%';
+
+  const result=await Tesseract.recognize(
+   selectedMedicineImage,
+   'eng',
+   {
+    logger:m=>{
+     if(m.status){
+      $('scanStatus').textContent=
+       'చదువుతోంది: '+m.status+' '+
+       Math.round((m.progress||0)*100)+'%';
+     }
+    }
    }
-  });
+  );
+
   medicineText=(result.data.text||'').trim();
+
   if(!medicineText){
-   $('medicineResult').textContent='ఫోటోలో అక్షరాలు స్పష్టంగా కనిపించలేదు. మరోసారి దగ్గరగా, వెలుతురులో ఫోటో తీయండి.';
+
+   $('medicineResult').textContent=
+    'ఫోటోలో అక్షరాలు స్పష్టంగా కనిపించలేదు. మరోసారి దగ్గరగా, వెలుతురులో ఫోటో తీయండి.';
+
   }else{
-   $('medicineResult').textContent='ఎంచుకున్న రకం: '+$('medicineType').value+'\n\nఫోటోలో చదివిన లేబుల్ సమాచారం:\n'+medicineText+'\n\nగమనిక: ఇది ఫోటో నుంచి చదివిన అక్షరాలు మాత్రమే. మందు ఉపయోగం, జంతువుకు సరిపోతుందా, మోతాదు వంటి విషయాలు నిపుణుడితో నిర్ధారించండి.';
+
+   $('medicineResult').textContent=
+    'ఎంచుకున్న రకం: '+$('medicineType').value+
+    '\n\nఫోటోలో చదివిన లేబుల్ సమాచారం:\n'+
+    medicineText+
+    '\n\nగమనిక: ఇది ఫోటో నుంచి చదివిన అక్షరాలు మాత్రమే. మందు ఉపయోగం, జంతువుకు సరిపోతుందా, మోతాదు వంటి విషయాలు నిపుణుడితో నిర్ధారించండి.';
+
   }
+
   $('scanStatus').textContent='స్కాన్ పూర్తయింది.';
+
  }catch(e){
-  $('scanStatus').textContent='స్కాన్ చేయలేకపోయాం: '+e.message;
-  $('medicineResult').textContent='ఇంటర్నెట్ కనెక్షన్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.';
+
+  $('scanStatus').textContent=
+   'స్కాన్ చేయలేకపోయాం: '+e.message;
+
+  $('medicineResult').textContent=
+   'ఇంటర్నెట్ కనెక్షన్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.';
+
  }
+
 }
+
 
 /* QR AND BARCODE LIVE SCAN */
+
 async function scanMedicineQR(){
+
  if(!('BarcodeDetector' in window)){
-  $('scanStatus').textContent='ఈ బ్రౌజర్‌లో QR live scan సదుపాయం లేదు. Chrome తాజా వెర్షన్‌లో ప్రయత్నించండి లేదా QR scanner యాప్ వాడండి.';
+
+  $('scanStatus').textContent=
+   'ఈ బ్రౌజర్‌లో QR live scan సదుపాయం లేదు. Chrome తాజా వెర్షన్‌లో ప్రయత్నించండి లేదా QR scanner యాప్ వాడండి.';
+
   return;
+
  }
+
  try{
-  const detector=new BarcodeDetector({formats:['qr_code','ean_13','ean_8','code_128','upc_a','upc_e']});
+
+  const detector=new BarcodeDetector({
+   formats:['qr_code','ean_13','ean_8','code_128','upc_a','upc_e']
+  });
+
   if(!medicineStream)await startMedicineCamera();
+
   if(!medicineStream)return;
-  $('scanStatus').textContent='QR / Barcode కెమెరా ముందు చూపించండి...';
+
+  $('scanStatus').textContent=
+   'QR / Barcode కెమెరా ముందు చూపించండి...';
+
   const video=$('medicineCamera');
+
   const check=async()=>{
+
    if(!medicineStream)return;
+
    try{
+
     const codes=await detector.detect(video);
+
     if(codes.length){
+
      const value=codes[0].rawValue;
-     $('medicineResult').textContent='QR / Barcode సమాచారం:\n'+value+'\n\nఈ కోడ్‌లో ఉన్న సమాచారం మాత్రమే గుర్తించబడింది. మందు భద్రత, ఉపయోగం, మోతాదు నిపుణుడితో నిర్ధారించండి.';
-     $('scanStatus').textContent='QR / Barcode గుర్తించబడింది.';
+
+     $('medicineResult').textContent=
+      'QR / Barcode సమాచారం:\n'+value+
+      '\n\nఈ కోడ్‌లో ఉన్న సమాచారం మాత్రమే గుర్తించబడింది. మందు భద్రత, ఉపయోగం, మోతాదు నిపుణుడితో నిర్ధారించండి.';
+
+     $('scanStatus').textContent=
+      'QR / Barcode గుర్తించబడింది.';
+
      stopMedicineCamera();
+
      return;
+
     }
+
    }catch(e){}
+
    if(medicineStream)setTimeout(check,500);
+
   };
+
   setTimeout(check,500);
+
  }catch(e){
-  $('scanStatus').textContent='QR scan ప్రారంభం కాలేదు: '+e.message;
+
+  $('scanStatus').textContent=
+   'QR scan ప్రారంభం కాలేదు: '+e.message;
+
  }
+
 }
+
 
 function speakMedicine(){
+
  const text=$('medicineResult').textContent;
- if(!text||text.includes('ఇక్కడ కనిపిస్తుంది')){alert('ముందుగా మందు స్కాన్ చేయండి');return;}
- if(!('speechSynthesis' in window)){alert('ఈ ఫోన్‌లో వాయిస్ సదుపాయం లేదు');return;}
+
+ if(!text||text.includes('ఇక్కడ కనిపిస్తుంది')){
+  alert('ముందుగా మందు స్కాన్ చేయండి');
+  return;
+ }
+
+ if(!('speechSynthesis' in window)){
+  alert('ఈ ఫోన్‌లో వాయిస్ సదుపాయం లేదు');
+  return;
+ }
+
  speechSynthesis.cancel();
+
  const msg=new SpeechSynthesisUtterance(text);
+
  msg.lang='te-IN';
  msg.rate=0.9;
+
  speechSynthesis.speak(msg);
+
 }
 
+
+/* EARTHQUAKE */
+
 async function loadQuake(){
+
  $('quakeInfo').textContent='సమాచారం లోడ్ అవుతోంది...';
+
  try{
- const r=await fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson');
- const j=await r.json();
- $('quakeInfo').innerHTML=(j.features||[]).slice(0,5).map(x=>'<p>'+x.properties.place+' · Magnitude '+x.properties.mag+'</p>').join('')||'సమాచారం లేదు';
- }catch(e){$('quakeInfo').textContent='సమాచారం అందుబాటులో లేదు';}
+
+  const r=await fetch(
+   'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson'
+  );
+
+  const j=await r.json();
+
+  $('quakeInfo').innerHTML=
+   (j.features||[]).slice(0,5)
+    .map(x=>'<p>'+x.properties.place+
+     ' · Magnitude '+x.properties.mag+'</p>')
+    .join('')||'సమాచారం లేదు';
+
+ }catch(e){
+
+  $('quakeInfo').textContent='సమాచారం అందుబాటులో లేదు';
+
+ }
+
 }
 loadQuake();
 
+
+/* LAND MEASUREMENT */
+
 function addLandPoint(){
- if(!navigator.geolocation){alert('GPS లేదు');return;}
+
+ if(!navigator.geolocation){
+  alert('GPS లేదు');
+  return;
+ }
+
  navigator.geolocation.getCurrentPosition(p=>{
- landPoints.push([p.coords.latitude,p.coords.longitude]);
- $('landPoints').textContent='GPS పాయింట్లు: '+landPoints.length;
- },()=>alert('GPS అనుమతి ఇవ్వండి'),{enableHighAccuracy:true});
-}
-function calculateLand(){
- if(landPoints.length<3){alert('కనీసం 3 మూల పాయింట్లు జోడించండి');return;}
- const R=6378137,lat0=landPoints[0][0]*Math.PI/180;
- const xy=landPoints.map(([lat,lon])=>[R*lon*Math.PI/180*Math.cos(lat0),R*lat*Math.PI/180]);
- let area=0;
- for(let i=0;i<xy.length;i++){let j=(i+1)%xy.length;area+=xy[i][0]*xy[j][1]-xy[j][0]*xy[i][1];}
- area=Math.abs(area/2);
- $('landResult').textContent='సుమారు '+(area/40.4686).toFixed(2)+' సెంట్లు · '+(area/4046.86).toFixed(3)+' ఎకరాలు · '+area.toFixed(1)+' చదరపు మీటర్లు';
-}
-function changeLanguage(){
- const l=$('language').value;
- document.documentElement.lang=l;
- alert(l==='en'?'Some labels remain in Telugu in this version.':'తెలుగు ఎంపిక చేయబడింది');
+
+  landPoints.push([
+   p.coords.latitude,
+   p.coords.longitude
+  ]);
+
+  $('landPoints').textContent=
+   'GPS పాయింట్లు: '+landPoints.length;
+
+ },()=>alert('GPS అనుమతి ఇవ్వండి'),{
+  enableHighAccuracy:true
+ });
+
 }
 
-/* SHARE APP */
-async function shareApp(){
- const appUrl='https://koppolusureshanu-lab.github.io/AGRI-FRIEND/';
- try{
-  if(navigator.share){
-   await navigator.share({title:'AGRI FRIEND',text:'🌾 AGRI FRIEND యాప్‌ను ఉపయోగించండి.',url:appUrl});
-  }else if(navigator.clipboard){
-   await navigator.clipboard.writeText(appUrl);
-   alert('యాప్ లింక్ కాపీ అయింది. WhatsAppలో పంపించండి.');
-  }else{
-   prompt('ఈ లింక్‌ను కాపీ చేసి షేర్ చేయండి:',appUrl);
-  }
- }catch(e){
-  if(e.name!=='AbortError')prompt('యాప్ లింక్:',appUrl);
+function calculateLand(){
+
+ if(landPoints.length<3){
+  alert('కనీసం 3 మూల పాయింట్లు జోడించండి');
+  return;
  }
+
+ const R=6378137;
+ const lat0=landPoints[0][0]*Math.PI/180;
+
+ const xy=landPoints.map(([lat,lon])=>[
+  R*lon*Math.PI/180*Math.cos(lat0),
+  R*lat*Math.PI/180
+ ]);
+
+ let area=0;
+
+ for(let i=0;i<xy.length;i++){
+
+  let j=(i+1)%xy.length;
+
+  area+=
+   xy[i][0]*xy[j][1]-
+   xy[j][0]*xy[i][1];
+
+ }
+
+ area=Math.abs(area/2);
+
+ $('landResult').textContent=
+  'సుమారు '+(area/40.4686).toFixed(2)+
+  ' సెంట్లు · '+(area/4046.86).toFixed(3)+
+  ' ఎకరాలు · '+area.toFixed(1)+
+  ' చదరపు మీటర్లు';
+
 }
+
+
+function changeLanguage(){
+
+ const l=$('language').value;
+
+ document.documentElement.lang=l;
+
+ alert(
+  l==='en'
+   ?'Some labels remain in Telugu in this version.'
+   :'తెలుగు ఎంపిక చేయబడింది'
+ );
+
+}
+
+
+/* SHARE APP */
+
+async function shareApp(){
+
+ const appUrl=
+  'https://koppolusureshanu-lab.github.io/AGRI-FRIEND/';
+
+ try{
+
+  if(navigator.share){
+
+   await navigator.share({
+    title:'AGRI FRIEND',
+    text:'🌾 AGRI FRIEND యాప్‌ను ఉపయోగించండి.',
+    url:appUrl
+   });
+
+  }else if(navigator.clipboard){
+
+   await navigator.clipboard.writeText(appUrl);
+
+   alert('యాప్ లింక్ కాపీ అయింది. WhatsAppలో పంపించండి.');
+
+  }else{
+
+   prompt('ఈ లింక్‌ను కాపీ చేసి షేర్ చేయండి:',appUrl);
+
+  }
+
+ }catch(e){
+
+  if(e.name!=='AbortError'){
+   prompt('యాప్ లింక్:',appUrl);
+  }
+
+ }
+
+}
+
 </script>
 </body>
 </html>
